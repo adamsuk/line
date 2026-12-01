@@ -320,6 +320,8 @@ export type ReadingId =
   | "gh-protected-branches"
   | "coderabbit-governance"
   | "oneuptime-build-once"
+  | "spotify-portal-token-usage"
+  | "spotify-portal-ai-plugins"
   | "anwar-specs-not-prompts"
   | "vacic-software-factory"
   | "aws-gated-review";
@@ -512,6 +514,24 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
         date: "20 October 2026",
         url: "https://stepto.net/blog/progressive-delivery-feature-flags-ai-generated-code-release-safety-2026",
         took: "Agents raise change volume. Flags, canaries, and automated rollback shrink how many users meet a bad change.",
+      },
+      {
+        id: "spotify-portal-token-usage",
+        title: "Portal by Spotify cut my Claude Code token usage by 90%",
+        author: "Dimitri Mazmanov",
+        publication: "Spotify Engineering",
+        date: "3 September 2026",
+        url: "https://engineering.atspotify.com/2026/9/portal-by-spotify-cut-my-claude-code-token-usage-by-90",
+        took: "Send grunt work, such as bulk file reads and boilerplate generation, to a cheaper model and keep the frontier model for judgment. Routing rules written only in agent config or CLAUDE.md were advisory and got ignored, so Spotify enforced them with PreToolUse hooks that block oversized reads and redirect them.",
+      },
+      {
+        id: "spotify-portal-ai-plugins",
+        title: "portal-ai-plugins",
+        author: "Spotify",
+        publication: "GitHub",
+        date: "Undated",
+        url: "https://github.com/spotify/portal-ai-plugins/",
+        took: "The open plugins behind that write-up, including the hooks that enforce the routing.",
       },
       {
         id: "reveneau-progressive",
@@ -1371,6 +1391,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["connell-agent-mistakes"],
   },
   {
+    id: "cheap-model-routing",
+    station: "observe",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "Route grunt work, such as bulk file reads and boilerplate generation, to a cheaper model, and keep the frontier model for judgment. Enforce the routing with a hook, for example a PreToolUse hook that blocks an oversized read and redirects it. A routing rule written only in agent config or CLAUDE.md is advisory and gets ignored. The evidence is one engineering write-up and open plugins, with no wide-adoption evidence yet.",
+    sources: ["spotify-portal-token-usage", "spotify-portal-ai-plugins"],
+  },
+  {
     id: "signal-to-work-order",
     station: "observe",
     stage: "Later",
@@ -1885,6 +1913,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
   "verify-after-deploy": {
     tools: [],
     gap: "The work order stays open until the recorded check passes after deploy. This close rule was not found as a product feature.",
+  },
+  "cheap-model-routing": {
+    tools: [],
+    gap: "No listed product was checked for routing grunt work to a cheaper model and enforcing it with a hook. The hook and the routing rule are yours to write.",
   },
   "triage-routing": {
     tools: [],
