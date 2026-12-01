@@ -374,3 +374,31 @@ test("backlog-approve-spec links approve-spec-before-code", () => {
     "No listed product requires a person to accept the specification before a coding agent writes code.",
   );
 });
+
+test("observe-cheap-model-routing recommends hook-enforced routing, labelled cutting edge", () => {
+  const rec = RECOMMENDATIONS.find((r) => r.id === "cheap-model-routing");
+  assert.ok(rec);
+  assert.equal(rec.station, "observe");
+  assert.equal(rec.maturity, "Cutting edge");
+  assert.match(rec.text, /cheaper model/);
+  assert.match(rec.text, /frontier model for judgment/);
+  assert.match(rec.text, /Enforce the routing with a hook/);
+  assert.match(rec.text, /PreToolUse/);
+  assert.match(rec.text, /advisory/);
+  assert.match(rec.text, /one engineering write-up/);
+  assert.match(rec.text, /no wide-adoption evidence/);
+  assert.deepEqual(rec.sources, ["spotify-portal-token-usage", "spotify-portal-ai-plugins"]);
+
+  const readings = FURTHER_READING.flatMap((g) => g.refs);
+  const article = readings.find((r) => r.id === "spotify-portal-token-usage");
+  const plugins = readings.find((r) => r.id === "spotify-portal-ai-plugins");
+  assert.equal(article?.date, "3 September 2026");
+  assert.equal(
+    article?.url,
+    "https://engineering.atspotify.com/2026/9/portal-by-spotify-cut-my-claude-code-token-usage-by-90",
+  );
+  assert.equal(plugins?.url, "https://github.com/spotify/portal-ai-plugins/");
+
+  assert.deepEqual(TOOLS["cheap-model-routing"].tools, []);
+  assert.ok(TOOLS["cheap-model-routing"].gap);
+});
