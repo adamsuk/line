@@ -6,6 +6,10 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ## 2026-12-01
 
+### Changed
+
+- The Review recommendation `background-review-agent` now describes several independent, complementary reviewers whose findings are merged into one review, by voting or with an aggregator agent. It stays Cutting edge, and the bot still has no merge authority. Why: one vendor's benchmark found several smaller complementary reviewers beat one stronger reviewer, but it is one production system, not evidence of wide adoption. Sources: [More agents, fewer blind spots: Inside GitHub Copilot code review](https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/) (GitHub, GitHub Blog, 30 November 2026). Existing test: one id list in `self-audit.test.ts` gained the new reference, as approved by the maintainer. ([#122](https://github.com/adamsuk/line/issues/122))
+
 ### Added
 
 - A cutting-edge Observe recommendation, `cheap-model-routing`: route grunt work, such as bulk file reads and boilerplate generation, to a cheaper model, keep the frontier model for judgment, and enforce the routing with a hook, for example a PreToolUse hook that blocks an oversized read and redirects it. Why: a routing rule written only in agent config or CLAUDE.md was advisory and got ignored, and Line had no advice on model routing or on enforcing it outside the prompt. The card stays Cutting edge because the evidence is one engineering write-up and open plugins, with no wide-adoption evidence. Sources: [Portal by Spotify cut my Claude Code token usage by 90%](https://engineering.atspotify.com/2026/9/portal-by-spotify-cut-my-claude-code-token-usage-by-90) (Dimitri Mazmanov, Spotify Engineering, 3 September 2026), [portal-ai-plugins](https://github.com/spotify/portal-ai-plugins/) (Spotify, GitHub, undated). ([#124](https://github.com/adamsuk/line/pull/124))
