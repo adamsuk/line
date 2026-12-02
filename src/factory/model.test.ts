@@ -199,3 +199,17 @@ test("each coverage rating comes from TOOLS for a recommendation at that station
 test("fit meanings have no em or en dashes", () => {
   assert.doesNotMatch(JSON.stringify(FIT_MEANING), /[\u2013\u2014]/);
 });
+
+test("background-review-agent is several complementary reviewers and cites GitHub's multi-agent review", () => {
+  const rec = RECOMMENDATIONS.find((r) => r.id === "background-review-agent");
+  assert.ok(rec);
+  assert.equal(rec.maturity, "Cutting edge");
+  assert.match(rec.text, /several independent, complementary review agents/);
+  assert.match(rec.text, /by voting or with an aggregator agent/);
+  assert.match(rec.text, /no merge authority/);
+  assert.ok(rec.sources?.includes("copilot-multi-agent-review"));
+  const ref = FURTHER_READING.flatMap((g) => g.refs).find((r) => r.id === "copilot-multi-agent-review");
+  assert.ok(ref);
+  assert.equal(ref.date, "30 November 2026");
+  assert.match(ref.url, /^https:\/\/github\.blog\/.*more-agents-fewer-blind-spots/);
+});
