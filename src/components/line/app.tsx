@@ -156,9 +156,8 @@ function BuiltOn() {
             Newer pieces behind the labelled recommendations in the guide. Agent tooling moves fast,
             so these are dated.
           </p>
-          {FURTHER_READING.map((group) => (
-            <section key={group.heading} aria-label={group.heading} className="mt-4">
-              <h3 className="font-mono text-xs text-muted">{group.heading}</h3>
+          {FURTHER_READING.map((group) => {
+            const list = (
               <ul className="mt-2 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                 {group.refs.map((ref) => (
                   <li key={ref.id} className="text-sm">
@@ -177,8 +176,31 @@ function BuiltOn() {
                   </li>
                 ))}
               </ul>
-            </section>
-          ))}
+            );
+            // New dated groups start closed. Existing groups stay open inside Further reading.
+            if (group.collapsed) {
+              return (
+                <details key={group.heading} className="group/reading mt-4">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-steel [&::-webkit-details-marker]:hidden">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block w-5 text-xl leading-none text-steel transition-transform duration-150 group-open/reading:rotate-90"
+                    >
+                      ▸
+                    </span>
+                    <h3 className="font-mono text-xs text-muted">{group.heading}</h3>
+                  </summary>
+                  {list}
+                </details>
+              );
+            }
+            return (
+              <section key={group.heading} aria-label={group.heading} className="mt-4">
+                <h3 className="font-mono text-xs text-muted">{group.heading}</h3>
+                {list}
+              </section>
+            );
+          })}
         </Disclosure>
         <Disclosure id="tools" title="Tools" className="mt-4">
           <p className="mt-2 max-w-2xl text-sm text-muted">

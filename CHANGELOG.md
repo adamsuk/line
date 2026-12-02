@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-02
+
+### Changed
+
+- The Review recommendation `review-capacity` now states how the cap works, and stays Cutting edge. Cap the open agent PRs that are waiting for a person, sized from how many reviewers actually review well in a day. Agents pull new work only while that count is under the cap, and the cap is enforced in tooling, not only in a brief. At the cap, agents finish open work instead of starting new work: fix review comments, self-review, write intent and evidence into the PR, and split oversized changes. Lower the cap when PRs sit unread for a day. Do not raise it just because agents are idle, and AI first-pass review alone does not lift it. Why: the work in process idea is backed by DORA, but applying it to agents rests on a practitioner post and a survey, and no source found shows a cap shortens agent PR wait. Sources: [Capabilities: Work in process limits](https://dora.dev/capabilities/wip-limits/) (DORA, dora.dev, undated, read 2 December 2026), [Why AI Coding Agents Need WIP Limits Too](https://www.dainemawer.com/wip-limits-for-ai-agents) (Daine Mawer, dainemawer.com, 14 September 2026), [Level Up! AI-Driven Challenges and Adaptations to Code Review Practices](https://arxiv.org/abs/2611.18939) (Kaia Newman, Christian Bird, Jenna Butler and Emerson Murphy-Hill, arXiv, 13 November 2026). The 13 November further-reading section starts collapsed. ([#135](https://github.com/adamsuk/line/issues/135))
+
 ## 2026-12-01
 
 ### Changed
