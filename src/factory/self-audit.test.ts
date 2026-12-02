@@ -209,8 +209,12 @@ test("backlog-untrusted covers recording clarification answers on the ticket", (
 
 test("review-scale links path-risk", () => {
   const text =
-    "Classify a change's risk from the paths and files it touches, not from what the author or agent declares. Review related changes together, so a high-risk edit cannot be split into low-risk pieces. CI and deploy configuration, secrets, authentication, IAM, and migrations stay with a person and get a deeper review.";
-  const cited: ReadingId[] = ["aws-gated-review", "runway-software-factory"];
+    "Classify a change's risk from the paths and files it touches, not from what the author or agent declares. Review related changes together, so a high-risk edit cannot be split into low-risk pieces. CI and deploy configuration, secrets, authentication, IAM, and migrations stay with a person and get a deeper review. Shape the work so risk concentrates. Split a feature into small changes that can each clear review quickly, and gather the risky parts into one focused PR. Make the lane a faster human approval, not no approval. A low-risk PR gets one person's light spot-check and queue priority. Read the tier rules from the base branch, bind approval to the exact commit, and withdraw it on a new push, so a PR cannot lower its own tier. If a model helps classify, it only scores. Fixed rules decide the lane. Test it on real, labelled PRs and require that no change needing a person lands in the low lane. Note, 28 October 2026: Daylight approves its low lane automatically, with no person. Line says a named person approves every change, so Line does not adopt that part.";
+  const cited: ReadingId[] = [
+    "aws-gated-review",
+    "runway-software-factory",
+    "rosentswaig-ai-native-review",
+  ];
   const rec = RECOMMENDATIONS.find((r) => r.id === "path-risk");
   assert.ok(rec, "path-risk");
   assert.equal(rec.station, "review");
@@ -243,6 +247,25 @@ test("review-scale links path-risk", () => {
   assert.match(runway.took, /paths a change touches/);
   assert.match(runway.took, /person, who still approves/);
 
+  const daylight = readings.find((r) => r.id === "rosentswaig-ai-native-review");
+  assert.ok(daylight);
+  assert.equal(
+    daylight.title,
+    "Accelerating the Software Factory: Code Review for an AI-Native Team",
+  );
+  assert.equal(daylight.author, "Asaf Rosentswaig");
+  assert.equal(daylight.publication, "Daylight");
+  assert.equal(daylight.date, "28 October 2026");
+  assert.equal(daylight.url, "https://daylight.ai/blog/code-review-for-an-ai-native-team");
+  assert.match(daylight.took, /only scores/);
+  assert.match(daylight.took, /Fixed rules, read from the main branch/);
+  assert.match(daylight.took, /approves that low lane automatically, with no person/);
+  assert.equal(readings.filter((r) => r.id === "aws-gated-review").length, 1);
+  assert.equal(
+    FURTHER_READING.find((g) => g.refs.some((r) => r.id === "rosentswaig-ai-native-review"))?.heading,
+    "Sep to Oct 2026",
+  );
+
   assert.equal(STATION_QUESTIONS.review.length, 4);
   const scale = STATION_QUESTIONS.review.find((q) => q.id === "review-scale");
   assert.ok(scale);
@@ -259,6 +282,21 @@ test("review-scale links path-risk", () => {
   assert.ok(row, "README row");
   assert.ok(row.includes(aws.url), "aws url");
   assert.ok(row.includes(runway.url), "runway url");
+  assert.match(row, /\| Cutting edge \| Review \| Next \|/);
+  assert.ok(row.includes("https://daylight.ai/blog/code-review-for-an-ai-native-team"), "daylight url");
+  assert.match(row, /Shape the work so risk concentrates/);
+  assert.match(row, /faster human approval, not no approval/);
+  assert.match(row, /light spot-check and queue priority/);
+  assert.match(row, /Read the tier rules from the base branch/);
+  assert.match(row, /bind approval to the exact commit/);
+  assert.match(row, /withdraw it on a new push/);
+  assert.match(row, /it only scores/);
+  assert.match(row, /Fixed rules decide the lane/);
+  assert.match(row, /no change needing a person lands in the low lane/);
+  assert.match(
+    row,
+    /Note, 28 October 2026: Daylight approves its low lane automatically, with no person\. Line says a named person approves every change, so Line does not adopt that part/,
+  );
 
   assert.ok(
     AUDIT_EVIDENCE.review.evidence.includes(
