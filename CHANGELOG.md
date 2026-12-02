@@ -14,6 +14,12 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 - A cutting-edge Observe recommendation, `cheap-model-routing`: route grunt work, such as bulk file reads and boilerplate generation, to a cheaper model, keep the frontier model for judgment, and enforce the routing with a hook, for example a PreToolUse hook that blocks an oversized read and redirects it. Why: a routing rule written only in agent config or CLAUDE.md was advisory and got ignored, and Line had no advice on model routing or on enforcing it outside the prompt. The card stays Cutting edge because the evidence is one engineering write-up and open plugins, with no wide-adoption evidence. Sources: [Portal by Spotify cut my Claude Code token usage by 90%](https://engineering.atspotify.com/2026/9/portal-by-spotify-cut-my-claude-code-token-usage-by-90) (Dimitri Mazmanov, Spotify Engineering, 3 September 2026), [portal-ai-plugins](https://github.com/spotify/portal-ai-plugins/) (Spotify, GitHub, undated). ([#124](https://github.com/adamsuk/line/pull/124))
 
+## 2026-11-28
+
+### Changed
+
+- The Review card `measure-review-bot` now says to keep the review bot advisory, not a required merge check, until it has been measured on known defects. A new Review card, `helpers-not-clearance`, says author-spawned helper agents do not count as independent clearance, including a review panel the author started. The Review question on sending a change back now links both cards. Both stay Cutting edge because the evidence is one operator write-up, not wide adoption. Source: [How We Run Our Software Factory (and What Broke)](https://thegrowthproject.com/blog/how-we-run-our-software-factory/) (Daniel Vacic, The Growth Project, 7 November 2026). ([#88](https://github.com/adamsuk/line/issues/88))
+
 ## 2026-11-26
 
 ### Changed
