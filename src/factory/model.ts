@@ -325,6 +325,9 @@ export type ReadingId =
   | "spotify-portal-ai-plugins"
   | "anwar-specs-not-prompts"
   | "vacic-software-factory"
+  | "linearb-benchmarks-2026"
+  | "linearb-review-bottleneck"
+  | "kraishan-not-all-agents"
   | "aws-gated-review";
 
 export type ReferenceId = BuiltOnId | ReadingId;
@@ -380,7 +383,7 @@ export const REFERENCES: Reference[] = [
 ];
 
 /** Newer pieces behind the labelled recommendations. Titles are quoted as published. */
-export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
+export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Reference[] }[] = [
   {
     heading: "November 2026",
     refs: [
@@ -687,6 +690,46 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
     ],
   },
   {
+    heading: "Updated November 2026",
+    collapsed: true,
+    refs: [
+      {
+        id: "linearb-benchmarks-2026",
+        title: "2026 Software Engineering Benchmarks Report",
+        author: "LinearB",
+        publication: "linearb.io",
+        date: "2026",
+        url: "https://assets.linearb.io/image/upload/v1777392920/resources/LinearB_2026_Software_Engineering_Benchmarks_Report.pdf",
+        took: "At the 75th percentile, agentic pull requests wait 1,055 minutes (17.6 hours) to be picked up, against 201 minutes (3.4 hours) for unassisted pull requests. Once review starts, that percentile is 382 minutes for agentic pull requests and 252 minutes for unassisted ones. Pickup time is the wait before someone starts reviewing. A vendor benchmark built from 8.1 million pull requests. The definitions are LinearB's.",
+      },
+      {
+        id: "linearb-review-bottleneck",
+        title: "The AI code review bottleneck: why AI code waits 5x longer",
+        author: "LinearB",
+        publication: "linearb.io",
+        date: "Updated November 2026",
+        url: "https://linearb.io/resources/ai-code-review-bottleneck",
+        took: "Summarises that report: agentic pull requests wait 5.3 times longer for pickup than unassisted ones, 17.6 hours against 3.4 hours at the 75th percentile. Compare pickup time for agent-authored and human-authored pull requests on your own data. Page updated November 2026.",
+      },
+    ],
+  },
+  {
+    heading: "12 September 2026",
+    collapsed: true,
+    refs: [
+      {
+        id: "kraishan-not-all-agents",
+        title:
+          "Not All Agents Are Equal: Code Quality and Post-Merge Maintenance Across Five Autonomous Coding Agents in the Wild",
+        author: "Obada Kraishan",
+        publication: "arXiv",
+        date: "12 September 2026",
+        url: "https://arxiv.org/abs/2609.17598",
+        took: "Review latency is the time from pull request creation to the first human review. Bot reviews are counted separately, and the latency uses human reviewers only. Claude Code pull requests waited a median 12.6 hours, against 1 to 4 hours for the other agents in the study. Public GitHub repositories, December 2024 to July 2025. Review records cover 5.4% to 51.2% of each agent's pull requests, and that comparison leaves out the human sample.",
+      },
+    ],
+  },
+  {
     heading: "Earlier, still current",
     refs: [
       {
@@ -962,6 +1005,11 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
     ],
   },
 ];
+
+/** New Further reading groups set collapsed so they start closed. Older groups stay open. */
+export function readingSectionStartsCollapsed(group: { collapsed?: boolean }): boolean {
+  return group.collapsed === true;
+}
 
 export const ALL_REFERENCES: Reference[] = [...REFERENCES, ...FURTHER_READING.flatMap((g) => g.refs)];
 
@@ -1325,7 +1373,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "review",
     stage: "Next",
     maturity: "Cutting edge",
-    text: "Let agents open only as many PRs as people can read. Track time to first review and reviewer load, and slow the agents before review turns into silent approval. One large study found AI code reviewed faster, so measure your own.",
+    text: "Let agents open only as many PRs as people can read. Track time to first review as the Observe row on time to first human review defines it, track reviewer load, and slow the agents before review turns into silent approval. One large study found AI code reviewed faster, so measure your own.",
     sources: ["dx-q3-2026",  "enterprise-2x",  "meta-ai-review"],
   },
   {
@@ -1383,6 +1431,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     maturity: "Best practice",
     text: "Measure change failure rate, rework, and recovery time before agents arrive and after. Expect throughput to rise before stability does. Count cost per change too, though little published evidence measures it yet.",
     sources: ["dora-2025",  "dora-roi",  "dx-state-ai",  "post-merge-fate"],
+  },
+  {
+    id: "measure-review-wait",
+    station: "observe",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "Measure time to first human review from the pull request opening, or from leaving draft, to the first human review or comment. CI and review bots do not count. Keep the wait before pickup apart from active review time. They have different causes: wait is a capacity problem, and review time is a size and clarity problem. Report the tail beside the median, such as the 75th percentile or the share of pull requests still unread after a day. A queue shows in the tail first. That tail advice is this guide's own, not a claim from the sources. Split agent-authored and human-authored pull requests so the gap is visible.",
+    sources: ["linearb-benchmarks-2026", "linearb-review-bottleneck", "kraishan-not-all-agents"],
   },
   {
     id: "harness-evals",
@@ -1896,6 +1952,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
       }
     ],
     gap: "No tool reports cost per change. Join agent and CI bills to changes yourself.",
+  },
+  "measure-review-wait": {
+    tools: [],
+    gap: "No listed product was checked for a human-only clock from open or leaving draft, wait kept apart from review time, the tail beside the median, and agent-authored pull requests split from human-authored ones. DX and Swarmia track a time to first review. Read them with this definition.",
   },
   "harness-evals": {
     tools: [

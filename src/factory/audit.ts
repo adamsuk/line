@@ -108,6 +108,7 @@ export const AUDIT_EVIDENCE: Record<StationId, { evidence: string[]; access: str
     evidence: [
       "Alerts, monitors, dashboards and SLOs for production",
       "Change failure rate, recovery time and rework, and whether alerts become issues",
+      "Whether time to first human review runs from open or leaving draft, excludes CI and review bots, keeps wait apart from review time, reports the tail beside the median, and splits agent-authored pull requests from human-authored ones",
       "Whether a monitoring agent turns alerts and incidents into work orders, and whether a recorded check runs after deploy",
     ],
     access: [

@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-02
+
+### Added
+
+- A cutting-edge Observe recommendation, `measure-review-wait`, next to measuring change failure rate, rework, and recovery time. Time to first human review runs from the pull request opening, or leaving draft, to the first human review or comment. CI and review bots do not count. Keep the wait before pickup apart from active review time. Report the tail beside the median. That tail advice is this guide's own, not a claim from the sources. Split agent-authored and human-authored pull requests. The Review recommendation `review-capacity` now points at this row. Why: "time to first review" without a definition can count bots, mix a capacity wait with review time, and hide a queue behind the median. It stays Cutting edge because the evidence is one vendor benchmark and one paper on public repositories, not evidence that teams widely measure review wait this way. Sources: [2026 Software Engineering Benchmarks Report](https://assets.linearb.io/image/upload/v1777392920/resources/LinearB_2026_Software_Engineering_Benchmarks_Report.pdf) (LinearB, 2026), summarised on [The AI code review bottleneck: why AI code waits 5x longer](https://linearb.io/resources/ai-code-review-bottleneck) (LinearB, page updated November 2026); [Not All Agents Are Equal: Code Quality and Post-Merge Maintenance Across Five Autonomous Coding Agents in the Wild](https://arxiv.org/abs/2609.17598) (Obada Kraishan, arXiv, 12 September 2026). DX Q3 2026 is already cited on `review-capacity` and is context only. ([#136](https://github.com/adamsuk/line/issues/136))
+
 ## 2026-12-01
 
 ### Changed
