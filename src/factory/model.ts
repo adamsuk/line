@@ -263,6 +263,7 @@ export const LOGS = [
 export type BuiltOnId = "osmani" | "iusztin" | "savkin" | "savkin-review";
 
 export type ReadingId =
+  | "copilot-multi-agent-review"
   | "aws-gated-review"
   | "runway-software-factory"
   | "crbugbench"
@@ -382,6 +383,15 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
   {
     heading: "November 2026",
     refs: [
+      {
+        id: "copilot-multi-agent-review",
+        title: "More agents, fewer blind spots: Inside GitHub Copilot code review",
+        author: "GitHub",
+        publication: "GitHub Blog",
+        date: "30 November 2026",
+        url: "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+        took: "Several smaller reviewers, each with a different focus, merged by voting or an aggregator agent, beat one stronger reviewer in one vendor's benchmark. One vendor's production system, not evidence of wide adoption.",
+      },
       {
         id: "runway-software-factory",
         title: "Building a Software Factory",
@@ -1276,8 +1286,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "review",
     stage: "Start",
     maturity: "Cutting edge",
-    text: "Run an adversarial review agent in the background on every PR. It looks for bugs and API misuse and writes a summary. A person still reads the diff and approves.",
-    sources: ["savkin-review", "crbugbench"],
+    text: "Run several independent, complementary review agents in the background on every PR, each with a different focus such as bugs, API misuse, or security. Merge their findings into one review, by voting or with an aggregator agent, and write a summary. The bot has no merge authority: a person still reads the diff and approves.",
+    sources: ["savkin-review", "crbugbench", "copilot-multi-agent-review"],
   },
   {
     id: "path-risk",

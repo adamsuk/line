@@ -311,6 +311,7 @@ test("backlog-approve-spec links approve-spec-before-code", () => {
   assert.deepEqual(
     FURTHER_READING[0]?.refs.map((r) => r.id),
     [
+      "copilot-multi-agent-review",
       "runway-software-factory",
       "brennan-sandbox-egress",
       "anwar-specs-not-prompts",
