@@ -283,7 +283,7 @@ test("review-scale links path-risk", () => {
   assert.ok(row.includes(aws.url), "aws url");
   assert.ok(row.includes(runway.url), "runway url");
   assert.match(row, /\| Cutting edge \| Review \| Next \|/);
-  assert.ok(row.includes("https://daylight.ai/blog/code-review-for-an-ai-native-team"), "daylight url");
+  assert.ok(row.includes(daylight.url), "daylight url");
   assert.match(row, /Shape the work so risk concentrates/);
   assert.match(row, /faster human approval, not no approval/);
   assert.match(row, /light spot-check and queue priority/);
