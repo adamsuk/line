@@ -326,6 +326,9 @@ export type ReadingId =
   | "spotify-portal-ai-plugins"
   | "anwar-specs-not-prompts"
   | "vacic-software-factory"
+  | "dora-wip-limits"
+  | "mawer-agent-wip"
+  | "newman-level-up"
   | "aws-gated-review";
 
 export type ReferenceId = BuiltOnId | ReadingId;
@@ -381,7 +384,7 @@ export const REFERENCES: Reference[] = [
 ];
 
 /** Newer pieces behind the labelled recommendations. Titles are quoted as published. */
-export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
+export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Reference[] }[] = [
   {
     heading: "November 2026",
     refs: [
@@ -680,6 +683,15 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
         url: "https://beyond.minimumcd.org/docs/pipeline/immutable-artifacts/",
         took: "Build once, deploy everywhere. Rebuilding per environment is the anti-pattern: different builds can produce different results even from the same source.",
       },
+      {
+        id: "mawer-agent-wip",
+        title: "Why AI Coding Agents Need WIP Limits Too",
+        author: "Daine Mawer",
+        publication: "dainemawer.com",
+        date: "14 September 2026",
+        url: "https://www.dainemawer.com/wip-limits-for-ai-agents",
+        took: "Cap concurrent agent tasks to what one engineer can review the same day. If a diff sits unread after a full day, lower the cap. Do not start another agent to stay busy while the queue grows. One practitioner post. It does not show that a cap shortens agent PR wait.",
+      },
     ],
   },
   {
@@ -693,6 +705,21 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
         date: "7 November 2026",
         url: "https://thegrowthproject.com/blog/how-we-run-our-software-factory/",
         took: "One operator measured review bots on known defects, and the best setup caught 4 of 11. Keep an AI reviewer advisory, not a required merge check, until that kind of measurement exists. Helper agents the author started, including a review panel, do not clear the author's work. Guardrails, not instructions: tooling has to enforce the rule, because a document alone does not. This is one operator's write-up, not wide adoption.",
+      },
+    ],
+  },
+  {
+    heading: "13 November 2026",
+    collapsed: true,
+    refs: [
+      {
+        id: "newman-level-up",
+        title: "Level Up! AI-Driven Challenges and Adaptations to Code Review Practices",
+        author: "Kaia Newman, Christian Bird, Jenna Butler and Emerson Murphy-Hill",
+        publication: "arXiv",
+        date: "13 November 2026",
+        url: "https://arxiv.org/abs/2611.18939",
+        took: "Interviews plus a survey of 2,590 developers. AI authoring raises review burden through PR volume and size. Helpful adaptations are a self-review before human review, writing the author's intent into the change, and splitting oversized PRs. AI review use was not correlated with less difficulty keeping up. This survey does not show that a cap shortens agent PR wait.",
       },
     ],
   },
@@ -905,6 +932,15 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
         date: "Updated 8 December 2025",
         url: "https://dora.dev/capabilities/working-in-small-batches/",
         took: "Small batches are a safety net for AI adoption, against the instability faster changes bring.",
+      },
+      {
+        id: "dora-wip-limits",
+        title: "Capabilities: Work in process limits",
+        author: "DORA",
+        publication: "dora.dev",
+        date: "Undated, read 2 December 2026",
+        url: "https://dora.dev/capabilities/wip-limits/",
+        took: "Limit how much work is in process to what people can finish, and pull the next item only while the count is under the cap. Size the cap from capacity. Do not raise it when people are idle. If the cap is easy to meet, lower it. DORA ties work in process limits to better delivery. The page does not measure agent PR wait.",
       },
       {
         id: "port-self-healing",
@@ -1335,8 +1371,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "review",
     stage: "Next",
     maturity: "Cutting edge",
-    text: "Let agents open only as many PRs as people can read. Track time to first review and reviewer load, and slow the agents before review turns into silent approval. One large study found AI code reviewed faster, so measure your own.",
-    sources: ["dx-q3-2026",  "enterprise-2x",  "meta-ai-review"],
+    text: "Let agents open only as many PRs as people can read. Track time to first review and reviewer load, and slow the agents before review turns into silent approval. One large study found AI code reviewed faster, so measure your own. Cap the open agent PRs that are waiting for a person, sized from how many reviewers actually review well in a day. Agents pull new work only while the count is under the cap. The cap is enforced in tooling, not only in a brief. At the cap, agents finish open work instead of starting new work: fix review comments, self-review, write intent and evidence into the PR, and split oversized changes. Lower the cap when PRs sit unread for a day. Do not raise it just because agents are idle. AI first-pass review alone does not lift it. The work in process idea is backed by DORA, but applying it to agents rests on a practitioner post and a survey, and no source found shows a cap shortens agent PR wait.",
+    sources: ["dx-q3-2026", "enterprise-2x", "meta-ai-review", "dora-wip-limits", "mawer-agent-wip", "newman-level-up"],
   },
   {
     id: "review-record",
@@ -1802,7 +1838,7 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
         note: "Tracks time to first review, and a work in progress agreement flags when too many PRs are open.",
       }
     ],
-    gap: "These measure the queue. Holding agent PRs back when it grows is a rule you set on the agents.",
+    gap: "These measure the queue. The cap that stops agents pulling new work is yours to enforce in tooling.",
   },
   "review-record": {
     tools: [],
