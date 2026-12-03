@@ -489,12 +489,19 @@ test("measure-review-wait defines review wait and review-capacity points at it",
   const capacity = RECOMMENDATIONS.find((r) => r.id === "review-capacity");
   assert.ok(capacity);
   assert.match(capacity.text, /Observe row on time to first human review/);
-  assert.deepEqual(capacity.sources, ["dx-q3-2026", "enterprise-2x", "meta-ai-review"]);
+  assert.deepEqual(capacity.sources, [
+    "dx-q3-2026",
+    "enterprise-2x",
+    "meta-ai-review",
+    "dora-wip-limits",
+    "mawer-agent-wip",
+    "newman-level-up",
+  ]);
 
   const collapsed = FURTHER_READING.filter((g) => readingSectionStartsCollapsed(g));
   assert.deepEqual(
     collapsed.map((g) => g.heading),
-    ["Updated November 2026", "12 September 2026"],
+    ["Updated November 2026", "12 September 2026", "13 November 2026"],
   );
   const readings = collapsed.flatMap((g) => g.refs);
   const report = readings.find((r) => r.id === "linearb-benchmarks-2026");
@@ -540,7 +547,7 @@ test("measure-review-wait defines review wait and review-capacity points at it",
   assert.ok(details.includes(paper?.url ?? "missing-paper"));
 
   const app = readFileSync(new URL("../components/line/app.tsx", import.meta.url), "utf8");
-  assert.match(app, /readingSectionStartsCollapsed/);
+  assert.match(app, /group\.collapsed/);
   assert.match(app, /<details key=\{group\.heading\}/);
   assert.doesNotMatch(app, /<details[^>]*\sopen/);
 });
