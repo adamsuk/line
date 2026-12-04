@@ -288,6 +288,7 @@ export type ReadingId =
   | "ci-loop-guards"
   | "ironbee"
   | "pace-bench"
+  | "asf-1"
   | "cortex"
   | "stepto-progressive"
   | "reveneau-progressive"
@@ -715,6 +716,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
     heading: "Updated November 2026",
     collapsed: true,
     refs: [
+      {
+        id: "asf-1",
+        title: "Does an open-source software factory beat one coding agent? (ASF-1)",
+        author: "Garry Meaburn",
+        publication: "Programming the Loop",
+        date: "8 November 2026",
+        url: "https://programmingtheloop.com/experiments/software-factory/",
+        took: "In 96 runs a triage, build, review and repair factory passed 55% of hidden acceptance tests against 49% for one Codex agent, not a significant gap, at 5.7x the cost and 8x the wait. The reviewer approved none of 32 jobs, including 10 that passed every hidden test. One controlled experiment, not industry practice.",
+      },
       {
         id: "linearb-benchmarks-2026",
         title: "2026 Software Engineering Benchmarks Report",
@@ -1475,8 +1485,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "observe",
     stage: "Start",
     maturity: "Best practice",
-    text: "Measure change failure rate, rework, and recovery time before agents arrive and after. Expect throughput to rise before stability does. Count cost per change too, though little published evidence measures it yet.",
-    sources: ["dora-2025",  "dora-roi",  "dx-state-ai",  "post-merge-fate"],
+    text: "Measure change failure rate, rework, and recovery time before agents arrive and after. Expect throughput to rise before stability does. Count cost per change too, though little published evidence measures it yet. Cutting edge: before you expand a multi-agent factory, run the same tasks through one coding agent and compare hidden-test pass rate, cost and wait. In ASF-1 (8 November 2026, 96 runs) a factory passed 55% against 49% for one agent, not significant, at 5.7x the cost and 8x the wait. That is one controlled experiment, not industry practice.",
+    sources: ["dora-2025",  "dora-roi",  "dx-state-ai",  "post-merge-fate",  "asf-1"],
   },
   {
     id: "measure-review-wait",
@@ -1491,8 +1501,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "observe",
     stage: "Next",
     maturity: "Cutting edge",
-    text: "Test the agent setup like code. Run small behavioural evals when a prompt, tool, or model changes, and track the pass rate over time. Keep a prompt or rule change only when replayed evals show it helps and breaks no task.",
-    sources: ["harness-evals",  "crbugbench",  "pace-bench",  "cortex"],
+    text: "Test the agent setup like code. Run small behavioural evals when a prompt, tool, or model changes, and track the pass rate over time. Keep a prompt or rule change only when replayed evals show it helps and breaks no task. Cutting edge: also use the evals to compare the whole factory with one agent on the same tasks, and read the score with cost and wait. ASF-1 (8 November 2026) found a reviewer stage that approved none of 32 jobs, including 10 that passed every hidden test, so score each stage as well as the end result.",
+    sources: ["harness-evals",  "crbugbench",  "pace-bench",  "cortex",  "asf-1"],
   },
   {
     id: "verify-after-deploy",

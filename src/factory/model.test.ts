@@ -293,3 +293,17 @@ test("background-review-agent is several complementary reviewers and cites GitHu
   assert.equal(ref.date, "30 November 2026");
   assert.match(ref.url, /^https:\/\/github\.blog\/.*more-agents-fewer-blind-spots/);
 });
+
+test("measure-factory and harness-evals recommend comparing the factory with one agent (ASF-1)", () => {
+  const url = "https://programmingtheloop.com/experiments/software-factory/";
+  const ref = ALL_REFERENCES.find((r) => r.id === ("asf-1" as never));
+  assert.equal(ref?.url, url);
+  assert.equal(ref?.date, "8 November 2026");
+  for (const id of ["measure-factory", "harness-evals"]) {
+    const rec = RECOMMENDATIONS.find((r) => r.id === id)!;
+    assert.match(rec.text, /Cutting edge: /);
+    assert.match(rec.text, /ASF-1/);
+    assert.ok((rec.sources as string[]).includes("asf-1"));
+  }
+  assert.ok(FURTHER_READING.some((g) => g.refs.some((r) => r.url === url)));
+});
