@@ -315,6 +315,7 @@ export type ReadingId =
   | "llms-txt"
   | "mcp-spec"
   | "connell-agent-mistakes"
+  | "rosentswaig-ai-native-review"
   | "ambig-swe"
   | "clarifygpt"
   | "minimumcd-immutable"
@@ -467,6 +468,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
         date: "30 October 2026",
         url: "https://www.andrewconnell.com/articles/ai-coding-agent-mistakes-lessons-learned/",
         took: "Before merge, record the behaviour the change should produce as a small check, such as a request and the response it should return. Run that same check after the deploy, and close the work order only when it passes. A green run, a closed issue, or a finished deploy does not by itself show the change works.",
+      },
+      {
+        id: "rosentswaig-ai-native-review",
+        title: "Accelerating the Software Factory: Code Review for an AI-Native Team",
+        author: "Asaf Rosentswaig",
+        publication: "Daylight",
+        date: "28 October 2026",
+        url: "https://daylight.ai/blog/code-review-for-an-ai-native-team",
+        took: "Split a feature into small changes that can each clear review quickly, and gather the risky lines into one focused pull request. An AI judge only scores impact. Fixed rules, read from the main branch, decide the lane, and a new push withdraws an approval tied to the exact commit. Tested on real, labelled pull requests, with the bar that no change needing a person lands in the low lane. Daylight then approves that low lane automatically, with no person.",
       },
       {
         id: "monday-agent-keys",
@@ -1401,8 +1411,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "review",
     stage: "Next",
     maturity: "Cutting edge",
-    text: "Classify a change's risk from the paths and files it touches, not from what the author or agent declares. Review related changes together, so a high-risk edit cannot be split into low-risk pieces. CI and deploy configuration, secrets, authentication, IAM, and migrations stay with a person and get a deeper review.",
-    sources: ["aws-gated-review", "runway-software-factory"],
+    text: "Classify a change's risk from the paths and files it touches, not from what the author or agent declares. Review related changes together, so a high-risk edit cannot be split into low-risk pieces. CI and deploy configuration, secrets, authentication, IAM, and migrations stay with a person and get a deeper review. Shape the work so risk concentrates. Split a feature into small changes that can each clear review quickly, and gather the risky parts into one focused PR. Make the lane a faster human approval, not no approval. A low-risk PR gets one person's light spot-check and queue priority. Read the tier rules from the base branch, bind approval to the exact commit, and withdraw it on a new push, so a PR cannot lower its own tier. If a model helps classify, it only scores. Fixed rules decide the lane. Test it on real, labelled PRs and require that no change needing a person lands in the low lane. Note, 28 October 2026: Daylight approves its low lane automatically, with no person. Line says a named person approves every change, so Line does not adopt that part.",
+    sources: ["aws-gated-review", "runway-software-factory", "rosentswaig-ai-native-review"],
   },
   {
     id: "review-capacity",
