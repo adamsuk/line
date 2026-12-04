@@ -199,3 +199,97 @@ test("each coverage rating comes from TOOLS for a recommendation at that station
 test("fit meanings have no em or en dashes", () => {
   assert.doesNotMatch(JSON.stringify(FIT_MEANING), /[\u2013\u2014]/);
 });
+
+test("review-capacity caps open agent PRs and stays cutting edge", () => {
+  const rec = RECOMMENDATIONS.find((r) => r.id === "review-capacity");
+  assert.ok(rec);
+  assert.equal(rec.station, "review");
+  assert.equal(rec.stage, "Next");
+  assert.equal(rec.maturity, "Cutting edge");
+  assert.match(rec.text, /Track time to first review and reviewer load/);
+  assert.match(rec.text, /Cap the open agent PRs that are waiting for a person/);
+  assert.match(rec.text, /how many reviewers actually review well in a day/);
+  assert.match(rec.text, /pull new work only while the count is under the cap/);
+  assert.match(rec.text, /enforced in tooling, not only in a brief/);
+  assert.match(rec.text, /finish open work instead of starting new work/);
+  assert.match(rec.text, /fix review comments, self-review, write intent and evidence into the PR, and split oversized changes/);
+  assert.match(rec.text, /Lower the cap when PRs sit unread for a day/);
+  assert.match(rec.text, /Do not raise it just because agents are idle/);
+  assert.match(rec.text, /AI first-pass review alone does not lift it/);
+  assert.match(rec.text, /backed by DORA, but applying it to agents rests on a practitioner post and a survey/);
+  assert.match(rec.text, /no source found shows a cap shortens agent PR wait/);
+  assert.deepEqual(rec.sources, [
+    "dx-q3-2026",
+    "enterprise-2x",
+    "meta-ai-review",
+    "dora-wip-limits",
+    "mawer-agent-wip",
+    "newman-level-up",
+  ]);
+  assert.equal(
+    TOOLS["review-capacity"].gap,
+    "These measure the queue. The cap that stops agents pulling new work is yours to enforce in tooling.",
+  );
+
+  const refs = FURTHER_READING.flatMap((g) => g.refs);
+  const dora = refs.find((r) => r.id === "dora-wip-limits");
+  assert.equal(dora?.title, "Capabilities: Work in process limits");
+  assert.equal(dora?.author, "DORA");
+  assert.equal(dora?.publication, "dora.dev");
+  assert.equal(dora?.date, "Undated, read 2 December 2026");
+  assert.equal(dora?.url, "https://dora.dev/capabilities/wip-limits/");
+  assert.match(dora?.took ?? "", /Do not raise it when people are idle/);
+
+  const mawer = refs.find((r) => r.id === "mawer-agent-wip");
+  assert.equal(mawer?.title, "Why AI Coding Agents Need WIP Limits Too");
+  assert.equal(mawer?.author, "Daine Mawer");
+  assert.equal(mawer?.date, "14 September 2026");
+  assert.equal(mawer?.url, "https://www.dainemawer.com/wip-limits-for-ai-agents");
+  assert.match(mawer?.took ?? "", /lower the cap/);
+
+  const newman = refs.find((r) => r.id === "newman-level-up");
+  assert.equal(
+    newman?.title,
+    "Level Up! AI-Driven Challenges and Adaptations to Code Review Practices",
+  );
+  assert.equal(newman?.author, "Kaia Newman, Christian Bird, Jenna Butler and Emerson Murphy-Hill");
+  assert.equal(newman?.publication, "arXiv");
+  assert.equal(newman?.date, "13 November 2026");
+  assert.equal(newman?.url, "https://arxiv.org/abs/2611.18939");
+  assert.match(newman?.took ?? "", /does not show that a cap shortens agent PR wait/);
+
+  const section = FURTHER_READING.find((g) => g.refs.some((r) => r.id === "newman-level-up"));
+  assert.equal(section?.heading, "13 November 2026");
+  assert.equal(section?.collapsed, true);
+  assert.equal(FURTHER_READING[0]?.heading, "November 2026");
+  assert.equal(FURTHER_READING[2]?.heading, "7 November 2026");
+  assert.ok(!FURTHER_READING[0]?.refs.some((r) => r.id === "newman-level-up"));
+
+  const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+  assert.ok(readme.includes(rec.text));
+  const details = [...readme.matchAll(/<details>([\s\S]*?)<\/details>/g)].map((m) => m[0]);
+  const newmanDetails = details.find((block) => block.includes("13 November 2026"));
+  assert.ok(newmanDetails, "README collapsible section");
+  assert.equal(newmanDetails.includes(" open"), false);
+  assert.ok(readme.includes(dora?.url ?? ""));
+  assert.ok(readme.includes(mawer?.url ?? ""));
+  assert.ok(readme.includes(newman?.url ?? ""));
+
+  const app = readFileSync(new URL("../components/line/app.tsx", import.meta.url), "utf8");
+  assert.match(app, /group\.collapsed/);
+  assert.doesNotMatch(app, /<details[^>]*\sopen/);
+});
+
+test("background-review-agent is several complementary reviewers and cites GitHub's multi-agent review", () => {
+  const rec = RECOMMENDATIONS.find((r) => r.id === "background-review-agent");
+  assert.ok(rec);
+  assert.equal(rec.maturity, "Cutting edge");
+  assert.match(rec.text, /several independent, complementary review agents/);
+  assert.match(rec.text, /by voting or with an aggregator agent/);
+  assert.match(rec.text, /no merge authority/);
+  assert.ok(rec.sources?.includes("copilot-multi-agent-review"));
+  const ref = FURTHER_READING.flatMap((g) => g.refs).find((r) => r.id === "copilot-multi-agent-review");
+  assert.ok(ref);
+  assert.equal(ref.date, "30 November 2026");
+  assert.match(ref.url, /^https:\/\/github\.blog\/.*more-agents-fewer-blind-spots/);
+});

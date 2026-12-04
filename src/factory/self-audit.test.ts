@@ -1,7 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { FURTHER_READING, RECOMMENDATIONS, STATION_IDS, TOOLS, type ReadingId } from "./model.ts";
+import {
+  FURTHER_READING,
+  RECOMMENDATIONS,
+  STATION_IDS,
+  TOOLS,
+  readingSectionStartsCollapsed,
+  type ReadingId,
+} from "./model.ts";
 import { AUDIT_EVIDENCE } from "./audit.ts";
 import {
   ALL_QUESTIONS,
@@ -209,8 +216,12 @@ test("backlog-untrusted covers recording clarification answers on the ticket", (
 
 test("review-scale links path-risk", () => {
   const text =
-    "Classify a change's risk from the paths and files it touches, not from what the author or agent declares. Review related changes together, so a high-risk edit cannot be split into low-risk pieces. CI and deploy configuration, secrets, authentication, IAM, and migrations stay with a person and get a deeper review.";
-  const cited: ReadingId[] = ["aws-gated-review", "runway-software-factory"];
+    "Classify a change's risk from the paths and files it touches, not from what the author or agent declares. Review related changes together, so a high-risk edit cannot be split into low-risk pieces. CI and deploy configuration, secrets, authentication, IAM, and migrations stay with a person and get a deeper review. Shape the work so risk concentrates. Split a feature into small changes that can each clear review quickly, and gather the risky parts into one focused PR. Make the lane a faster human approval, not no approval. A low-risk PR gets one person's light spot-check and queue priority. Read the tier rules from the base branch, bind approval to the exact commit, and withdraw it on a new push, so a PR cannot lower its own tier. If a model helps classify, it only scores. Fixed rules decide the lane. Test it on real, labelled PRs and require that no change needing a person lands in the low lane. Note, 28 October 2026: Daylight approves its low lane automatically, with no person. Line says a named person approves every change, so Line does not adopt that part.";
+  const cited: ReadingId[] = [
+    "aws-gated-review",
+    "runway-software-factory",
+    "rosentswaig-ai-native-review",
+  ];
   const rec = RECOMMENDATIONS.find((r) => r.id === "path-risk");
   assert.ok(rec, "path-risk");
   assert.equal(rec.station, "review");
@@ -243,6 +254,25 @@ test("review-scale links path-risk", () => {
   assert.match(runway.took, /paths a change touches/);
   assert.match(runway.took, /person, who still approves/);
 
+  const daylight = readings.find((r) => r.id === "rosentswaig-ai-native-review");
+  assert.ok(daylight);
+  assert.equal(
+    daylight.title,
+    "Accelerating the Software Factory: Code Review for an AI-Native Team",
+  );
+  assert.equal(daylight.author, "Asaf Rosentswaig");
+  assert.equal(daylight.publication, "Daylight");
+  assert.equal(daylight.date, "28 October 2026");
+  assert.equal(daylight.url, "https://daylight.ai/blog/code-review-for-an-ai-native-team");
+  assert.match(daylight.took, /only scores/);
+  assert.match(daylight.took, /Fixed rules, read from the main branch/);
+  assert.match(daylight.took, /approves that low lane automatically, with no person/);
+  assert.equal(readings.filter((r) => r.id === "aws-gated-review").length, 1);
+  assert.equal(
+    FURTHER_READING.find((g) => g.refs.some((r) => r.id === "rosentswaig-ai-native-review"))?.heading,
+    "Sep to Oct 2026",
+  );
+
   assert.equal(STATION_QUESTIONS.review.length, 4);
   const scale = STATION_QUESTIONS.review.find((q) => q.id === "review-scale");
   assert.ok(scale);
@@ -259,6 +289,21 @@ test("review-scale links path-risk", () => {
   assert.ok(row, "README row");
   assert.ok(row.includes(aws.url), "aws url");
   assert.ok(row.includes(runway.url), "runway url");
+  assert.match(row, /\| Cutting edge \| Review \| Next \|/);
+  assert.ok(row.includes(daylight.url), "daylight url");
+  assert.match(row, /Shape the work so risk concentrates/);
+  assert.match(row, /faster human approval, not no approval/);
+  assert.match(row, /light spot-check and queue priority/);
+  assert.match(row, /Read the tier rules from the base branch/);
+  assert.match(row, /bind approval to the exact commit/);
+  assert.match(row, /withdraw it on a new push/);
+  assert.match(row, /it only scores/);
+  assert.match(row, /Fixed rules decide the lane/);
+  assert.match(row, /no change needing a person lands in the low lane/);
+  assert.match(
+    row,
+    /Note, 28 October 2026: Daylight approves its low lane automatically, with no person\. Line says a named person approves every change, so Line does not adopt that part/,
+  );
 
   assert.ok(
     AUDIT_EVIDENCE.review.evidence.includes(
@@ -311,6 +356,7 @@ test("backlog-approve-spec links approve-spec-before-code", () => {
   assert.deepEqual(
     FURTHER_READING[0]?.refs.map((r) => r.id),
     [
+      "copilot-multi-agent-review",
       "runway-software-factory",
       "brennan-sandbox-egress",
       "anwar-specs-not-prompts",
@@ -401,4 +447,145 @@ test("observe-cheap-model-routing recommends hook-enforced routing, labelled cut
 
   assert.deepEqual(TOOLS["cheap-model-routing"].tools, []);
   assert.ok(TOOLS["cheap-model-routing"].gap);
+});
+
+test("review-refuse links helpers-not-clearance and measure-review-bot stays advisory", () => {
+  const bot = RECOMMENDATIONS.find((r) => r.id === "measure-review-bot");
+  assert.ok(bot);
+  assert.equal(
+    bot.text,
+    "Track how often people accept the review bot's comments, and test it on bugs you already know. Keep the bot advisory, not a required merge check, until it has been measured on known defects. The PR description can mislead it, so read its summary as a claim. Test it again when the model changes. Rankings move within months. Several independent benchmarks back this, but wide adoption is not shown yet.",
+  );
+  assert.deepEqual(bot.sources, [
+    "crbugbench",
+    "coderabbit",
+    "reviewbench",
+    "review-bench-rots",
+    "ironbee",
+    "vacic-software-factory",
+  ]);
+
+  const ids = RECOMMENDATIONS.map((r) => r.id);
+  assert.equal(ids[ids.indexOf("human-approves") + 1], "helpers-not-clearance");
+  const rec = RECOMMENDATIONS.find((r) => r.id === "helpers-not-clearance");
+  assert.ok(rec);
+  assert.equal(rec.id, "helpers-not-clearance");
+  assert.equal(rec.station, "review");
+  assert.equal(rec.stage, "Next");
+  assert.equal(rec.maturity, "Cutting edge");
+  assert.equal(
+    rec.text,
+    "Author-spawned helper agents do not count as independent clearance, including a review panel the author started.",
+  );
+  assert.deepEqual(rec.sources, ["vacic-software-factory"]);
+
+  assert.equal(FURTHER_READING[2]?.heading, "7 November 2026");
+  const vacic = FURTHER_READING[2]?.refs.find((r) => r.id === "vacic-software-factory");
+  assert.ok(vacic);
+  assert.equal(vacic.title, "How We Run Our Software Factory (and What Broke)");
+  assert.equal(vacic.date, "7 November 2026");
+  assert.equal(vacic.url, "https://thegrowthproject.com/blog/how-we-run-our-software-factory/");
+  assert.match(vacic.took, /Guardrails, not instructions/);
+  assert.match(vacic.took, /4 of 11/);
+
+  const refuse = STATION_QUESTIONS.review.find((q) => q.id === "review-refuse");
+  assert.deepEqual(refuse?.recs, ["human-approves", "helpers-not-clearance"]);
+  assert.equal(STATION_QUESTIONS.review.length, 4);
+
+  assert.deepEqual(TOOLS["helpers-not-clearance"].tools, []);
+  assert.equal(
+    TOOLS["helpers-not-clearance"].gap,
+    "No listed product stops helper agents the author started from counting as clearance of that author's change.",
+  );
+});
+
+test("measure-review-wait defines review wait and review-capacity points at it", () => {
+  const ids = RECOMMENDATIONS.map((r) => r.id);
+  assert.equal(ids[ids.indexOf("measure-factory") + 1], "measure-review-wait");
+  const rec = RECOMMENDATIONS.find((r) => r.id === "measure-review-wait");
+  assert.ok(rec);
+  assert.equal(rec.station, "observe");
+  assert.equal(rec.stage, "Next");
+  assert.equal(rec.maturity, "Cutting edge");
+  assert.match(rec.text, /from the pull request opening, or from leaving draft/);
+  assert.match(rec.text, /first human review or comment/);
+  assert.match(rec.text, /CI and review bots do not count/);
+  assert.match(rec.text, /wait before pickup apart from active review time/);
+  assert.match(rec.text, /wait is a capacity problem, and review time is a size and clarity problem/);
+  assert.match(rec.text, /tail beside the median/);
+  assert.match(rec.text, /75th percentile/);
+  assert.match(rec.text, /still unread after a day/);
+  assert.match(rec.text, /A queue shows in the tail first/);
+  assert.match(rec.text, /That tail advice is this guide's own, not a claim from the sources/);
+  assert.match(rec.text, /Split agent-authored and human-authored pull requests/);
+  assert.deepEqual(rec.sources, [
+    "linearb-benchmarks-2026",
+    "linearb-review-bottleneck",
+    "kraishan-not-all-agents",
+  ]);
+
+  const capacity = RECOMMENDATIONS.find((r) => r.id === "review-capacity");
+  assert.ok(capacity);
+  assert.match(capacity.text, /Observe row on time to first human review/);
+  assert.deepEqual(capacity.sources, [
+    "dx-q3-2026",
+    "enterprise-2x",
+    "meta-ai-review",
+    "dora-wip-limits",
+    "mawer-agent-wip",
+    "newman-level-up",
+  ]);
+
+  const collapsed = FURTHER_READING.filter((g) => readingSectionStartsCollapsed(g));
+  assert.deepEqual(
+    collapsed.map((g) => g.heading),
+    ["Updated November 2026", "12 September 2026", "13 November 2026"],
+  );
+  const readings = collapsed.flatMap((g) => g.refs);
+  const report = readings.find((r) => r.id === "linearb-benchmarks-2026");
+  const page = readings.find((r) => r.id === "linearb-review-bottleneck");
+  const paper = readings.find((r) => r.id === "kraishan-not-all-agents");
+  assert.equal(report?.date, "2026");
+  assert.equal(
+    report?.url,
+    "https://assets.linearb.io/image/upload/v1777392920/resources/LinearB_2026_Software_Engineering_Benchmarks_Report.pdf",
+  );
+  assert.match(report?.took ?? "", /1,055 minutes/);
+  assert.match(report?.took ?? "", /382 minutes/);
+  assert.equal(page?.date, "Updated November 2026");
+  assert.equal(page?.url, "https://linearb.io/resources/ai-code-review-bottleneck");
+  assert.equal(paper?.author, "Obada Kraishan");
+  assert.equal(paper?.date, "12 September 2026");
+  assert.equal(paper?.url, "https://arxiv.org/abs/2609.17598");
+  assert.match(paper?.took ?? "", /first human review/);
+  assert.match(paper?.took ?? "", /human reviewers only/);
+
+  assert.deepEqual(TOOLS["measure-review-wait"].tools, []);
+  assert.match(TOOLS["measure-review-wait"].gap ?? "", /tail beside the median/);
+
+  assert.ok(
+    AUDIT_EVIDENCE.observe.evidence.some((line) =>
+      line.includes("time to first human review runs from open or leaving draft"),
+    ),
+  );
+
+  const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+  const lines = readme.split("\n");
+  const factory = lines.findIndex((line) =>
+    line.includes("Measure change failure rate, rework, and recovery time"),
+  );
+  assert.ok(factory > 0);
+  assert.ok(lines[factory + 1].startsWith("| Cutting edge | Observe | Next |"));
+  assert.ok(lines[factory + 1].includes(rec.text));
+  const details = readme.slice(readme.indexOf("<details>"));
+  assert.ok(details.includes("<details>"));
+  assert.doesNotMatch(details, /<details[^>]*\sopen/);
+  assert.ok(details.includes(report?.url ?? "missing-report"));
+  assert.ok(details.includes(page?.url ?? "missing-page"));
+  assert.ok(details.includes(paper?.url ?? "missing-paper"));
+
+  const app = readFileSync(new URL("../components/line/app.tsx", import.meta.url), "utf8");
+  assert.match(app, /group\.collapsed/);
+  assert.match(app, /<details key=\{group\.heading\}/);
+  assert.doesNotMatch(app, /<details[^>]*\sopen/);
 });

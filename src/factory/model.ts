@@ -263,6 +263,7 @@ export const LOGS = [
 export type BuiltOnId = "osmani" | "iusztin" | "savkin" | "savkin-review";
 
 export type ReadingId =
+  | "copilot-multi-agent-review"
   | "aws-gated-review"
   | "runway-software-factory"
   | "crbugbench"
@@ -314,6 +315,7 @@ export type ReadingId =
   | "llms-txt"
   | "mcp-spec"
   | "connell-agent-mistakes"
+  | "rosentswaig-ai-native-review"
   | "ambig-swe"
   | "clarifygpt"
   | "minimumcd-immutable"
@@ -323,6 +325,13 @@ export type ReadingId =
   | "spotify-portal-token-usage"
   | "spotify-portal-ai-plugins"
   | "anwar-specs-not-prompts"
+  | "vacic-software-factory"
+  | "linearb-benchmarks-2026"
+  | "linearb-review-bottleneck"
+  | "kraishan-not-all-agents"
+  | "dora-wip-limits"
+  | "mawer-agent-wip"
+  | "newman-level-up"
   | "aws-gated-review";
 
 export type ReferenceId = BuiltOnId | ReadingId;
@@ -378,10 +387,19 @@ export const REFERENCES: Reference[] = [
 ];
 
 /** Newer pieces behind the labelled recommendations. Titles are quoted as published. */
-export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
+export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Reference[] }[] = [
   {
     heading: "November 2026",
     refs: [
+      {
+        id: "copilot-multi-agent-review",
+        title: "More agents, fewer blind spots: Inside GitHub Copilot code review",
+        author: "GitHub",
+        publication: "GitHub Blog",
+        date: "30 November 2026",
+        url: "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+        took: "Several smaller reviewers, each with a different focus, merged by voting or an aggregator agent, beat one stronger reviewer in one vendor's benchmark. One vendor's production system, not evidence of wide adoption.",
+      },
       {
         id: "runway-software-factory",
         title: "Building a Software Factory",
@@ -450,6 +468,15 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
         date: "30 October 2026",
         url: "https://www.andrewconnell.com/articles/ai-coding-agent-mistakes-lessons-learned/",
         took: "Before merge, record the behaviour the change should produce as a small check, such as a request and the response it should return. Run that same check after the deploy, and close the work order only when it passes. A green run, a closed issue, or a finished deploy does not by itself show the change works.",
+      },
+      {
+        id: "rosentswaig-ai-native-review",
+        title: "Accelerating the Software Factory: Code Review for an AI-Native Team",
+        author: "Asaf Rosentswaig",
+        publication: "Daylight",
+        date: "28 October 2026",
+        url: "https://daylight.ai/blog/code-review-for-an-ai-native-team",
+        took: "Split a feature into small changes that can each clear review quickly, and gather the risky lines into one focused pull request. An AI judge only scores impact. Fixed rules, read from the main branch, decide the lane, and a new push withdraws an approval tied to the exact commit. Tested on real, labelled pull requests, with the bar that no change needing a person lands in the low lane. Daylight then approves that low lane automatically, with no person.",
       },
       {
         id: "monday-agent-keys",
@@ -658,6 +685,84 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
         date: "Last updated 8 October 2026",
         url: "https://beyond.minimumcd.org/docs/pipeline/immutable-artifacts/",
         took: "Build once, deploy everywhere. Rebuilding per environment is the anti-pattern: different builds can produce different results even from the same source.",
+      },
+      {
+        id: "mawer-agent-wip",
+        title: "Why AI Coding Agents Need WIP Limits Too",
+        author: "Daine Mawer",
+        publication: "dainemawer.com",
+        date: "14 September 2026",
+        url: "https://www.dainemawer.com/wip-limits-for-ai-agents",
+        took: "Cap concurrent agent tasks to what one engineer can review the same day. If a diff sits unread after a full day, lower the cap. Do not start another agent to stay busy while the queue grows. One practitioner post. It does not show that a cap shortens agent PR wait.",
+      },
+    ],
+  },
+  {
+    heading: "7 November 2026",
+    refs: [
+      {
+        id: "vacic-software-factory",
+        title: "How We Run Our Software Factory (and What Broke)",
+        author: "Daniel Vacic",
+        publication: "The Growth Project",
+        date: "7 November 2026",
+        url: "https://thegrowthproject.com/blog/how-we-run-our-software-factory/",
+        took: "One operator measured review bots on known defects, and the best setup caught 4 of 11. Keep an AI reviewer advisory, not a required merge check, until that kind of measurement exists. Helper agents the author started, including a review panel, do not clear the author's work. Guardrails, not instructions: tooling has to enforce the rule, because a document alone does not. This is one operator's write-up, not wide adoption.",
+      },
+    ],
+  },
+  {
+    heading: "Updated November 2026",
+    collapsed: true,
+    refs: [
+      {
+        id: "linearb-benchmarks-2026",
+        title: "2026 Software Engineering Benchmarks Report",
+        author: "LinearB",
+        publication: "linearb.io",
+        date: "2026",
+        url: "https://assets.linearb.io/image/upload/v1777392920/resources/LinearB_2026_Software_Engineering_Benchmarks_Report.pdf",
+        took: "At the 75th percentile, agentic pull requests wait 1,055 minutes (17.6 hours) to be picked up, against 201 minutes (3.4 hours) for unassisted pull requests. Once review starts, that percentile is 382 minutes for agentic pull requests and 252 minutes for unassisted ones. Pickup time is the wait before someone starts reviewing. A vendor benchmark built from 8.1 million pull requests. The definitions are LinearB's.",
+      },
+      {
+        id: "linearb-review-bottleneck",
+        title: "The AI code review bottleneck: why AI code waits 5x longer",
+        author: "LinearB",
+        publication: "linearb.io",
+        date: "Updated November 2026",
+        url: "https://linearb.io/resources/ai-code-review-bottleneck",
+        took: "Summarises that report: agentic pull requests wait 5.3 times longer for pickup than unassisted ones, 17.6 hours against 3.4 hours at the 75th percentile. Compare pickup time for agent-authored and human-authored pull requests on your own data. Page updated November 2026.",
+      },
+    ],
+  },
+  {
+    heading: "12 September 2026",
+    collapsed: true,
+    refs: [
+      {
+        id: "kraishan-not-all-agents",
+        title:
+          "Not All Agents Are Equal: Code Quality and Post-Merge Maintenance Across Five Autonomous Coding Agents in the Wild",
+        author: "Obada Kraishan",
+        publication: "arXiv",
+        date: "12 September 2026",
+        url: "https://arxiv.org/abs/2609.17598",
+        took: "Review latency is the time from pull request creation to the first human review. Bot reviews are counted separately, and the latency uses human reviewers only. Claude Code pull requests waited a median 12.6 hours, against 1 to 4 hours for the other agents in the study. Public GitHub repositories, December 2024 to July 2025. Review records cover 5.4% to 51.2% of each agent's pull requests, and that comparison leaves out the human sample.",
+      },
+    ],
+  },
+  {
+    heading: "13 November 2026",
+    collapsed: true,
+    refs: [
+      {
+        id: "newman-level-up",
+        title: "Level Up! AI-Driven Challenges and Adaptations to Code Review Practices",
+        author: "Kaia Newman, Christian Bird, Jenna Butler and Emerson Murphy-Hill",
+        publication: "arXiv",
+        date: "13 November 2026",
+        url: "https://arxiv.org/abs/2611.18939",
+        took: "Interviews plus a survey of 2,590 developers. AI authoring raises review burden through PR volume and size. Helpful adaptations are a self-review before human review, writing the author's intent into the change, and splitting oversized PRs. AI review use was not correlated with less difficulty keeping up. This survey does not show that a cap shortens agent PR wait.",
       },
     ],
   },
@@ -872,6 +977,15 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
         took: "Small batches are a safety net for AI adoption, against the instability faster changes bring.",
       },
       {
+        id: "dora-wip-limits",
+        title: "Capabilities: Work in process limits",
+        author: "DORA",
+        publication: "dora.dev",
+        date: "Undated, read 2 December 2026",
+        url: "https://dora.dev/capabilities/wip-limits/",
+        took: "Limit how much work is in process to what people can finish, and pull the next item only while the count is under the cap. Size the cap from capacity. Do not raise it when people are idle. If the cap is easy to meet, lower it. DORA ties work in process limits to better delivery. The page does not measure agent PR wait.",
+      },
+      {
         id: "port-self-healing",
         title: "How to build self-healing CI pipelines",
         author: "Zohar Einy",
@@ -937,6 +1051,11 @@ export const FURTHER_READING: { heading: string; refs: Reference[] }[] = [
     ],
   },
 ];
+
+/** New Further reading groups set collapsed so they start closed. Older groups stay open. */
+export function readingSectionStartsCollapsed(group: { collapsed?: boolean }): boolean {
+  return group.collapsed === true;
+}
 
 export const ALL_REFERENCES: Reference[] = [...REFERENCES, ...FURTHER_READING.flatMap((g) => g.refs)];
 
@@ -1272,28 +1391,36 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["owasp-ai-coding",  "owasp-agents",  "crbugbench"],
   },
   {
+    id: "helpers-not-clearance",
+    station: "review",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "Author-spawned helper agents do not count as independent clearance, including a review panel the author started.",
+    sources: ["vacic-software-factory"],
+  },
+  {
     id: "background-review-agent",
     station: "review",
     stage: "Start",
     maturity: "Cutting edge",
-    text: "Run an adversarial review agent in the background on every PR. It looks for bugs and API misuse and writes a summary. A person still reads the diff and approves.",
-    sources: ["savkin-review", "crbugbench"],
+    text: "Run several independent, complementary review agents in the background on every PR, each with a different focus such as bugs, API misuse, or security. Merge their findings into one review, by voting or with an aggregator agent, and write a summary. The bot has no merge authority: a person still reads the diff and approves.",
+    sources: ["savkin-review", "crbugbench", "copilot-multi-agent-review"],
   },
   {
     id: "path-risk",
     station: "review",
     stage: "Next",
     maturity: "Cutting edge",
-    text: "Classify a change's risk from the paths and files it touches, not from what the author or agent declares. Review related changes together, so a high-risk edit cannot be split into low-risk pieces. CI and deploy configuration, secrets, authentication, IAM, and migrations stay with a person and get a deeper review.",
-    sources: ["aws-gated-review", "runway-software-factory"],
+    text: "Classify a change's risk from the paths and files it touches, not from what the author or agent declares. Review related changes together, so a high-risk edit cannot be split into low-risk pieces. CI and deploy configuration, secrets, authentication, IAM, and migrations stay with a person and get a deeper review. Shape the work so risk concentrates. Split a feature into small changes that can each clear review quickly, and gather the risky parts into one focused PR. Make the lane a faster human approval, not no approval. A low-risk PR gets one person's light spot-check and queue priority. Read the tier rules from the base branch, bind approval to the exact commit, and withdraw it on a new push, so a PR cannot lower its own tier. If a model helps classify, it only scores. Fixed rules decide the lane. Test it on real, labelled PRs and require that no change needing a person lands in the low lane. Note, 28 October 2026: Daylight approves its low lane automatically, with no person. Line says a named person approves every change, so Line does not adopt that part.",
+    sources: ["aws-gated-review", "runway-software-factory", "rosentswaig-ai-native-review"],
   },
   {
     id: "review-capacity",
     station: "review",
     stage: "Next",
     maturity: "Cutting edge",
-    text: "Let agents open only as many PRs as people can read. Track time to first review and reviewer load, and slow the agents before review turns into silent approval. One large study found AI code reviewed faster, so measure your own.",
-    sources: ["dx-q3-2026",  "enterprise-2x",  "meta-ai-review"],
+    text: "Let agents open only as many PRs as people can read. Track time to first review and reviewer load, measuring time to first review as the Observe row on time to first human review defines it, and slow the agents before review turns into silent approval. One large study found AI code reviewed faster, so measure your own. Cap the open agent PRs that are waiting for a person, sized from how many reviewers actually review well in a day. Agents pull new work only while the count is under the cap. The cap is enforced in tooling, not only in a brief. At the cap, agents finish open work instead of starting new work: fix review comments, self-review, write intent and evidence into the PR, and split oversized changes. Lower the cap when PRs sit unread for a day. Do not raise it just because agents are idle. AI first-pass review alone does not lift it. The work in process idea is backed by DORA, but applying it to agents rests on a practitioner post and a survey, and no source found shows a cap shortens agent PR wait.",
+    sources: ["dx-q3-2026", "enterprise-2x", "meta-ai-review", "dora-wip-limits", "mawer-agent-wip", "newman-level-up"],
   },
   {
     id: "review-record",
@@ -1308,8 +1435,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "review",
     stage: "Next",
     maturity: "Cutting edge",
-    text: "Track how often people accept the review bot's comments, and test it on bugs you already know. The PR description can mislead it, so read its summary as a claim. Test it again when the model changes. Rankings move within months. Several independent benchmarks back this, but wide adoption is not shown yet.",
-    sources: ["crbugbench",  "coderabbit",  "reviewbench",  "review-bench-rots",  "ironbee"],
+    text: "Track how often people accept the review bot's comments, and test it on bugs you already know. Keep the bot advisory, not a required merge check, until it has been measured on known defects. The PR description can mislead it, so read its summary as a claim. Test it again when the model changes. Rankings move within months. Several independent benchmarks back this, but wide adoption is not shown yet.",
+    sources: ["crbugbench",  "coderabbit",  "reviewbench",  "review-bench-rots",  "ironbee",  "vacic-software-factory"],
   },
   {
     id: "attest-provenance",
@@ -1350,6 +1477,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     maturity: "Best practice",
     text: "Measure change failure rate, rework, and recovery time before agents arrive and after. Expect throughput to rise before stability does. Count cost per change too, though little published evidence measures it yet.",
     sources: ["dora-2025",  "dora-roi",  "dx-state-ai",  "post-merge-fate"],
+  },
+  {
+    id: "measure-review-wait",
+    station: "observe",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "Measure time to first human review from the pull request opening, or from leaving draft, to the first human review or comment. CI and review bots do not count. Keep the wait before pickup apart from active review time. They have different causes: wait is a capacity problem, and review time is a size and clarity problem. Report the tail beside the median, such as the 75th percentile or the share of pull requests still unread after a day. A queue shows in the tail first. That tail advice is this guide's own, not a claim from the sources. Split agent-authored and human-authored pull requests so the gap is visible.",
+    sources: ["linearb-benchmarks-2026", "linearb-review-bottleneck", "kraishan-not-all-agents"],
   },
   {
     id: "harness-evals",
@@ -1740,6 +1875,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
       }
     ],
   },
+  "helpers-not-clearance": {
+    tools: [],
+    gap: "No listed product stops helper agents the author started from counting as clearance of that author's change.",
+  },
   "review-capacity": {
     tools: [
       {
@@ -1755,7 +1894,7 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
         note: "Tracks time to first review, and a work in progress agreement flags when too many PRs are open.",
       }
     ],
-    gap: "These measure the queue. Holding agent PRs back when it grows is a rule you set on the agents.",
+    gap: "These measure the queue. The cap that stops agents pulling new work is yours to enforce in tooling.",
   },
   "review-record": {
     tools: [],
@@ -1859,6 +1998,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
       }
     ],
     gap: "No tool reports cost per change. Join agent and CI bills to changes yourself.",
+  },
+  "measure-review-wait": {
+    tools: [],
+    gap: "No listed product was checked for a human-only clock from open or leaving draft, wait kept apart from review time, the tail beside the median, and agent-authored pull requests split from human-authored ones. DX and Swarmia track a time to first review. Read them with this definition.",
   },
   "harness-evals": {
     tools: [
