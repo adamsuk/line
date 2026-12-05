@@ -307,3 +307,30 @@ test("measure-factory and harness-evals recommend comparing the factory with one
   }
   assert.ok(FURTHER_READING.some((g) => g.refs.some((r) => r.url === url)));
 });
+
+test("prune-unneeded-edits and review-unneeded-edits cite the over-editing study as one study (arXiv 2611.34875)", () => {
+  const url = "https://arxiv.org/abs/2611.34875";
+  const ref = ALL_REFERENCES.find((r) => r.id === ("goel-over-edit" as never));
+  assert.equal(ref?.url, url);
+  assert.equal(ref?.date, "25 November 2026");
+  const group = FURTHER_READING.find((g) => g.refs.some((r) => r.url === url));
+  assert.equal(group?.collapsed, true);
+  assert.equal(group?.heading, "Updated November 2026");
+  for (const [id, station] of [
+    ["prune-unneeded-edits", "bench"],
+    ["review-unneeded-edits", "review"],
+  ]) {
+    const rec = RECOMMENDATIONS.find((r) => r.id === id)!;
+    assert.equal(rec.station, station);
+    assert.equal(rec.maturity, "Cutting edge");
+    assert.match(rec.text, /2611\.34875/);
+    assert.match(rec.text, /25 November 2026/);
+    assert.match(rec.text, /one empirical study/);
+    assert.ok((rec.sources as string[]).includes("goel-over-edit"));
+  }
+  const prune = RECOMMENDATIONS.find((r) => r.id === "prune-unneeded-edits")!;
+  assert.match(prune.text, /not automatically sloppy/);
+  assert.match(prune.text, /not automatically waste/);
+  const rule = RECOMMENDATIONS.find((r) => r.id === "tests-out-of-reach")!;
+  assert.match(rule.text, /edits, skips, or deletes an existing test goes to a person/);
+});
