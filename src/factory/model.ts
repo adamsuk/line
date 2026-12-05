@@ -289,6 +289,8 @@ export type ReadingId =
   | "ironbee"
   | "pace-bench"
   | "asf-1"
+  | "sonar-agentic-pipelines"
+  | "observability-brief-replay"
   | "cortex"
   | "stepto-progressive"
   | "reveneau-progressive"
@@ -717,6 +719,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
     collapsed: true,
     refs: [
       {
+        id: "sonar-agentic-pipelines",
+        title: "Agentic Pipelines | Quality Gates for AI Coding Agents",
+        author: "Prasenjit Sarkar",
+        publication: "Sonar",
+        date: "10 November 2026",
+        url: "https://www.sonarsource.com/resources/library/what-are-agentic-pipelines/",
+        took: "Describes agentic pipelines with quality gates around coding agents. Used here for recording each run so a person can see what the agent did and which gates it passed. A vendor write-up, not evidence of wide adoption.",
+      },
+      {
         id: "asf-1",
         title: "Does an open-source software factory beat one coding agent? (ASF-1)",
         author: "Garry Meaburn",
@@ -765,6 +776,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
     heading: "13 November 2026",
     collapsed: true,
     refs: [
+      {
+        id: "observability-brief-replay",
+        title: "Wiring Trace Capture Infrastructure to a Replay Eval Loop Without a Custom Harness",
+        author: "Tomás Erhlich",
+        publication: "Observability Brief",
+        date: "13 November 2026",
+        url: "https://observabilitybrief.com/posts/wiring-trace-capture-infrastructure-to-a-replay-eval-loop-without-a-custom-harne",
+        took: "Captured traces can feed a replay eval loop, so a failed production run becomes an eval case. One recent write-up, not evidence of wide adoption.",
+      },
       {
         id: "newman-level-up",
         title: "Level Up! AI-Driven Challenges and Adaptations to Code Review Practices",
@@ -1497,6 +1517,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["linearb-benchmarks-2026", "linearb-review-bottleneck", "kraishan-not-all-agents"],
   },
   {
+    id: "run-traces",
+    station: "observe",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "Record each agent run as an append-only execution trace: agent and model version, prompts and tools, each tool call, gate results, approvals, timing and cost. A person can then reconstruct why a change was made. Watch quality and cost from the traces, for example tokens per merged change, not only per run (see measure-factory). Turn a failed production run into a replayed eval that blocks the same mistake: that is where the cases for harness-evals come from. Cutting edge, limited evidence: two recent write-ups (Sonar, 10 November 2026; Observability Brief, 13 November 2026) and no evidence of wide adoption.",
+    sources: ["sonar-agentic-pipelines", "observability-brief-replay"],
+  },
+  {
     id: "harness-evals",
     station: "observe",
     stage: "Next",
@@ -2008,6 +2036,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
       }
     ],
     gap: "No tool reports cost per change. Join agent and CI bills to changes yourself.",
+  },
+  "run-traces": {
+    tools: [],
+    gap: "No listed product was checked for an append-only trace of each run that covers model version, tool calls, gate results, approvals and cost per merged change. Join your own logs and bills.",
   },
   "measure-review-wait": {
     tools: [],
