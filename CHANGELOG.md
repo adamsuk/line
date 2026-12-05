@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-05
+
+### Changed
+
+- The Backlog recommendation `untrusted-issues` and the Source recommendations `sandbox-no-secrets`, `per-run-credentials` and `egress-allowlist` now recommend a structural prompt-injection limit, labelled Cutting edge: a session holds at most two of untrusted input, access to private data or secrets, and the ability to change state or reach the outside world. An intake agent that reads issue text gets no secrets and no write access, and a deploy step never consumes raw issue text. They also say to inspect tool output before it re-enters model context, since files and command output can carry instructions. These are recent vendor write-ups, not evidence of wide adoption. Sources: [Agentic Pipelines | Quality Gates for AI Coding Agents](https://www.sonarsource.com/resources/library/what-are-agentic-pipelines/) (Prasenjit Sarkar, Sonar, 10 November 2026), [Securing Agentic Coding: From Prompt to Pull Request](https://www.deepkeep.ai/blog/securing-agentic-coding-from-prompt-to-pull-request) (Yossi Altevet, DeepKeep, 11 November 2026). Both are added to the existing collapsed Updated November 2026 further-reading group. No new section was added. The protected audit-cap test was not edited. ([#104](https://github.com/adamsuk/line/issues/104))
+
 ## 2026-12-04
 
 ### Changed
