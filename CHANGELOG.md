@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-04
+
+### Changed
+
+- The Observe recommendations `measure-factory` and `harness-evals` now say to measure whether a multi-agent factory beats one coding agent on the same tasks, and at what cost, before expanding the line. Labelled Cutting edge. Why: in ASF-1, 96 runs, a triage, build, review and repair factory passed 55% of hidden acceptance tests against 49% for one agent (not significant), at 5.7x the cost and 8x the wait, and its reviewer approved none of 32 jobs, including 10 that passed every hidden test. It is one controlled experiment, not industry practice. Source: [Does an open-source software factory beat one coding agent? (ASF-1)](https://programmingtheloop.com/experiments/software-factory/) (Garry Meaburn, Programming the Loop, 8 November 2026). The source is added to the existing collapsed Updated November 2026 further-reading group. No new section was added. The protected audit-cap test was not edited. ([#89](https://github.com/adamsuk/line/issues/89))
+
 ## 2026-12-02
 
 ### Changed
