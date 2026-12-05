@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-05
+
+### Changed
+
+- The Source recommendation `egress-allowlist` now covers agent fetch tools such as `web_fetch` and other HTTP GET tools: allowlist their destinations, because a URL can leak secrets or source, and a fetch is not exempt from approval and destination checks. After an untrusted fetch, roll back workspace changes and start a fresh session. A sub-agent returning short snippets is only a partial mitigation. The Bench recommendation `staged-writes` now covers commands and file edits as well as pushes, PRs and comments, says the check runs as a hook outside the agent's context, fails closed and is deployed through managed settings, and says per-action approval prompts are not the main control (Anthropic reports 93% of Claude Code permission prompts are approved). Labels are unchanged. Why: the 28 November 2026 update to the OWASP cheat sheet. Sources: [Secure Coding with AI Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html) (OWASP, updated 28 November 2026), [How we built Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) (Anthropic, 25 March 2026). The two sources are added to the existing collapsed Updated November 2026 further-reading group, dated 28 November 2026 and 25 March 2026. The protected audit-cap test was not edited. ([#121](https://github.com/adamsuk/line/issues/121))
+
 ## 2026-12-04
 
 ### Changed

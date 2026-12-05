@@ -307,3 +307,22 @@ test("measure-factory and harness-evals recommend comparing the factory with one
   }
   assert.ok(FURTHER_READING.some((g) => g.refs.some((r) => r.url === url)));
 });
+
+test("egress-allowlist and staged-writes cover fetch egress and out-of-context hooks", () => {
+  const egress = RECOMMENDATIONS.find((r) => r.id === "egress-allowlist");
+  const staged = RECOMMENDATIONS.find((r) => r.id === "staged-writes");
+  assert.ok(egress && staged);
+  assert.match(egress.text, /web_fetch/);
+  assert.match(egress.text, /roll back workspace changes and start a fresh session/);
+  assert.match(egress.text, /partial mitigation/);
+  assert.match(staged.text, /outside the agent's context/);
+  assert.match(staged.text, /fail closed/);
+  assert.match(staged.text, /managed settings/);
+  assert.match(staged.text, /93%/);
+  const group = FURTHER_READING.find((g) => g.heading === "Updated November 2026");
+  assert.ok(group);
+  assert.equal(group.collapsed, true);
+  const urls = group.refs.map((r) => r.url).join(" ");
+  assert.match(urls, /cheatsheetseries\.owasp\.org/);
+  assert.match(urls, /anthropic\.com/);
+});
