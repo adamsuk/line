@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-05
+
+### Added
+
+- Two Cutting edge recommendations on pruning or flagging unneeded edits after the agent finishes and before review: `prune-unneeded-edits` in Bench, next to `tests-out-of-reach`, and `review-unneeded-edits` in Review, on what a person should look at in an agent patch. Why: in one study, about 11% of agent code units were unneeded and 89% of those changed behaviour, and a harness prune with the visible tests had 67% recall and 46% precision, while the agent's own self-audit had 66% precision and 36% recall. The text also says a larger agent patch is not automatically sloppy (extra lines were mostly tests, 61%, and docs, 13%) and agent-added tests are not automatically waste (68% of injected bugs caught against 77% for task tests, 5% only by agent tests). It is one empirical study, not wide practice. `tests-out-of-reach` is unchanged. Source: [How Much Do Coding Agents Over-Edit, and Why?](https://arxiv.org/abs/2611.34875) (Goel, Steenhoek and Hu, arXiv, 25 November 2026), added to the existing collapsed Updated November 2026 further-reading group, with its own date, 25 November 2026. No existing assertion was changed, and the protected audit-cap test was not edited. ([#123](https://github.com/adamsuk/line/issues/123))
+
 ## 2026-12-04
 
 ### Changed

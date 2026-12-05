@@ -333,6 +333,7 @@ export type ReadingId =
   | "dora-wip-limits"
   | "mawer-agent-wip"
   | "newman-level-up"
+  | "goel-over-edit"
   | "aws-gated-review";
 
 export type ReferenceId = BuiltOnId | ReadingId;
@@ -742,6 +743,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
         date: "Updated November 2026",
         url: "https://linearb.io/resources/ai-code-review-bottleneck",
         took: "Summarises that report: agentic pull requests wait 5.3 times longer for pickup than unassisted ones, 17.6 hours against 3.4 hours at the 75th percentile. Compare pickup time for agent-authored and human-authored pull requests on your own data. Page updated November 2026.",
+      },
+      {
+        id: "goel-over-edit",
+        title: "How Much Do Coding Agents Over-Edit, and Why?",
+        author: "Goel, Steenhoek and Hu",
+        publication: "arXiv",
+        date: "25 November 2026",
+        url: "https://arxiv.org/abs/2611.34875",
+        took: "Extra agent lines are mostly tests (61%) and docs (13%), so a bigger patch is not automatically sloppy. About 11% of agent code units were unneeded, and 89% of those changed behaviour. A harness prune using the visible tests had 67% recall and 46% precision, and 89% of pruned patches still resolved the task. The agent's own self-audit had 66% precision and 36% recall. Agent-added tests caught 68% of injected bugs against 77% for the task's tests, and 5% were caught only by agent tests, so they are not automatically waste. One empirical study, not wide practice.",
       },
     ],
   },
@@ -1313,6 +1323,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["impossiblebench",  "hacktrace",  "spec-sign-off"],
   },
   {
+    id: "prune-unneeded-edits",
+    station: "bench",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "After the agent finishes and before review, prune or flag edits the task did not need, above all code that changes behaviour. One study (arXiv 2611.34875, 25 November 2026) found about 11% of agent code units unneeded, and 89% of those changed behaviour. Pruning by a harness that reran the visible tests had 67% recall and 46% precision, and 89% of pruned patches still resolved the task. The agent's own self-audit had 66% precision and 36% recall, so treat a prune as a flag for a person, not a verdict. A larger agent patch is not automatically sloppy: the extra lines were mostly tests (61%) and docs (13%). Agent-added tests are not automatically waste either: they caught 68% of injected bugs against 77% for the task's tests, and 5% only they caught. This is one empirical study, not wide practice. It does not loosen the rule above that a change editing, skipping, or deleting an existing test goes to a person.",
+    sources: ["goel-over-edit"],
+  },
+  {
     id: "checks-not-claims",
     station: "gate",
     stage: "Start",
@@ -1431,6 +1449,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     maturity: "Cutting edge",
     text: "Let agents open only as many PRs as people can read. Track time to first review and reviewer load, measuring time to first review as the Observe row on time to first human review defines it, and slow the agents before review turns into silent approval. One large study found AI code reviewed faster, so measure your own. Cap the open agent PRs that are waiting for a person, sized from how many reviewers actually review well in a day. Agents pull new work only while the count is under the cap. The cap is enforced in tooling, not only in a brief. At the cap, agents finish open work instead of starting new work: fix review comments, self-review, write intent and evidence into the PR, and split oversized changes. Lower the cap when PRs sit unread for a day. Do not raise it just because agents are idle. AI first-pass review alone does not lift it. The work in process idea is backed by DORA, but applying it to agents rests on a practitioner post and a survey, and no source found shows a cap shortens agent PR wait.",
     sources: ["dx-q3-2026", "enterprise-2x", "meta-ai-review", "dora-wip-limits", "mawer-agent-wip", "newman-level-up"],
+  },
+  {
+    id: "review-unneeded-edits",
+    station: "review",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "When reading an agent patch, ask which edits the task did not need, especially code that changes behaviour, and ask for them to be pruned or flagged before approval. One study (arXiv 2611.34875, 25 November 2026) found about 11% of agent code units unneeded, 89% of them behaviour-changing. Size alone is a poor signal: the extra lines were mostly tests (61%) and docs (13%), and agent-added tests are not automatically waste. Do not rely on the agent's self-audit to find the rest, which had 66% precision and 36% recall in that study. This is one empirical study, not wide practice.",
+    sources: ["goel-over-edit"],
   },
   {
     id: "review-record",
@@ -1718,6 +1744,14 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
       }
     ],
     gap: "A skip added in the test file itself, or a test that silently stops running, needs a CI check that fails on skipped or missing tests.",
+  },
+  "prune-unneeded-edits": {
+    tools: [],
+    gap: "No tool found prunes unneeded edits reliably. Rerun the visible tests after a prune, and have a person read every behaviour-changing edit that is flagged.",
+  },
+  "review-unneeded-edits": {
+    tools: [],
+    gap: "No tool found tells a needed edit from an unneeded one. A person reads the flagged edits against the task.",
   },
   "checks-not-claims": {
     tools: [
