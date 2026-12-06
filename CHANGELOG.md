@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-06
+
+### Fixed
+
+- The Pages deploy no longer fails when its approval comes more than a day after the build. The build artifact is now kept for 7 days instead of the 1-day default, so a late approval can still deploy it. ([adamsuk/software-factory#593](https://github.com/adamsuk/software-factory/issues/593))
+
 ## 2026-12-05
 
 ### Changed
