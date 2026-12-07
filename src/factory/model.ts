@@ -267,6 +267,7 @@ export type ReadingId =
   | "aws-gated-review"
   | "runway-software-factory"
   | "crbugbench"
+  | "secprbench"
   | "spec-sign-off"
   | "harness-evals"
   | "spec-drift"
@@ -490,6 +491,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
         date: "26 October 2026",
         url: "https://engineering.monday.com/how-we-gave-ai-agents-the-keys-to-production-and-still-sleep-at-night/",
         took: "Each agent run gets a fresh sandbox and a token scoped only to the repos that task needs. The token expires within about an hour, and nothing from the run carries into the next one. Every tool call is seen by a policy check. There is no general-purpose shell, HTTP, or eval tool that can bypass that check.",
+      },
+      {
+        id: "secprbench",
+        title: "Can Agentic Code Review Catch Vulnerabilities Before They Are Merged?",
+        author: "Yihan Yang et al.",
+        publication: "arXiv",
+        date: "24 October 2026",
+        url: "https://arxiv.org/abs/2610.33509",
+        took: "SecPRBench: 265 real changes that introduced a security flaw, from nine critical systems such as Firefox, V8 and OpenSSL. Review-agent recall ranged from 32.5% to 78.1% across eight models, and in 68% of misses the agent pointed at the right file but argued the wrong mechanism. One new benchmark, not evidence of wide adoption.",
       },
       {
         id: "gitlab-ship-agents",
@@ -1475,8 +1485,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "review",
     stage: "Next",
     maturity: "Cutting edge",
-    text: "Track how often people accept the review bot's comments, and test it on bugs you already know. Keep the bot advisory, not a required merge check, until it has been measured on known defects. The PR description can mislead it, so read its summary as a claim. Test it again when the model changes. Rankings move within months. Several independent benchmarks back this, but wide adoption is not shown yet.",
-    sources: ["crbugbench",  "coderabbit",  "reviewbench",  "review-bench-rots",  "ironbee",  "vacic-software-factory"],
+    text: "Track how often people accept the review bot's comments, and test it on bugs you already know. Keep the bot advisory, not a required merge check, until it has been measured on known defects. The PR description can mislead it, so read its summary as a claim. Test it again when the model changes. Rankings move within months. Several independent benchmarks back this, but wide adoption is not shown yet. Cutting edge, from one new benchmark and not evidence of wide adoption: also test it on real changes that introduced a security flaw. In SecPRBench (24 October 2026), 265 tasks from nine critical systems such as Firefox, V8 and OpenSSL, recall ranged from 32.5% to 78.1% across eight models, and in 68% of misses the bot commented on the right file but argued the wrong mechanism, so check the reason it gives, not only where it points.",
+    sources: ["crbugbench",  "coderabbit",  "reviewbench",  "review-bench-rots",  "ironbee",  "vacic-software-factory", "secprbench"],
   },
   {
     id: "attest-provenance",
