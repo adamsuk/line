@@ -8,7 +8,7 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ### Fixed
 
-- Restored the Grok PWA install-page assets the Nitro middleware serves: `public/__grok/icon-180.png` (a neutral 180x180 apple-touch icon) and `public/__grok/install/styles.css` (styles for `scripts/install-page.html`), so `nitro middleware and its bundled assets exist` passes. `.gitignore` now un-ignores just those two files; the rest of `public/__grok/` stays ignored. ([#142](https://github.com/adamsuk/line/issues/142))
+- Restored the Grok PWA install-page assets the Nitro middleware serves: `public/__grok/icon-180.png` (a neutral 180x180 apple-touch icon) and `public/__grok/install/styles.css` (styles for `scripts/install-page.html`), so `nitro middleware and its bundled assets exist` passes. `scripts/grok-pwa-plugin.test.mjs` now runs in an empty temporary directory: its tests describe the plugin's defaults, but 8 of them read this repo's own `src/lib/og/site.json` (`"title": "Line"`), which overrode the title each test passed in. All 49 tests pass; no assertion changed. `.gitignore` now un-ignores just those two files; the rest of `public/__grok/` stays ignored. ([#142](https://github.com/adamsuk/line/issues/142))
 
 ### Added
 
