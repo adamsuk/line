@@ -4,11 +4,21 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 2026-12-05
+## 2026-12-07
+
+### Added
+
+- A new Observe recommendation, `run-traces`, next to `measure-factory` and `harness-evals`: record each agent run as an append-only execution trace (agent and model version, prompts and tools, each tool call, gate results, approvals, timing, cost) so a person can reconstruct why a change was made. Watch quality and cost from the traces, for example tokens per merged change, and turn a failed production run into a replayed eval, which is where `harness-evals` gets its cases. Labelled Cutting edge with limited evidence: two recent write-ups, no wide-adoption evidence. Sources: [Agentic Pipelines | Quality Gates for AI Coding Agents](https://www.sonarsource.com/resources/library/what-are-agentic-pipelines/) (Prasenjit Sarkar, Sonar, 10 November 2026), [Wiring Trace Capture Infrastructure to a Replay Eval Loop Without a Custom Harness](https://observabilitybrief.com/posts/wiring-trace-capture-infrastructure-to-a-replay-eval-loop-without-a-custom-harne) (Tomás Erhlich, Observability Brief, 13 November 2026). The Sonar further-reading entry, added for #104, now also notes this use; the Observability Brief source has a new entry in the collapsed 13 November 2026 group. The protected audit-cap test was not edited. ([#103](https://github.com/adamsuk/line/issues/103))
 
 ### Changed
 
 - The Source recommendation `egress-allowlist` now covers agent fetch tools such as `web_fetch` and other HTTP GET tools: allowlist their destinations, because a URL can leak secrets or source, and a fetch is not exempt from approval and destination checks. After an untrusted fetch, roll back workspace changes and start a fresh session. A sub-agent returning short snippets is only a partial mitigation. The Bench recommendation `staged-writes` now covers commands and file edits as well as pushes, PRs and comments, says the check runs as a hook outside the agent's context, fails closed and is deployed through managed settings, and says per-action approval prompts are not the main control (Anthropic reports 93% of Claude Code permission prompts are approved). Labels are unchanged. Why: the 28 November 2026 update to the OWASP cheat sheet. Sources: [Secure Coding with AI Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html) (OWASP, updated 28 November 2026), [How we built Claude Code auto mode](https://www.anthropic.com/engineering/claude-code-auto-mode) (Anthropic, 25 March 2026). The two sources are added to the existing collapsed Updated November 2026 further-reading group, dated 28 November 2026 and 25 March 2026. The protected audit-cap test was not edited. ([#121](https://github.com/adamsuk/line/issues/121))
+
+## 2026-12-05
+
+### Changed
+
+- The Backlog recommendation `untrusted-issues` and the Source recommendations `sandbox-no-secrets`, `per-run-credentials` and `egress-allowlist` now recommend a structural prompt-injection limit, labelled Cutting edge: a session holds at most two of untrusted input, access to private data or secrets, and the ability to change state or reach the outside world. An intake agent that reads issue text gets no secrets and no write access, and a deploy step never consumes raw issue text. They also say to inspect tool output before it re-enters model context, since files and command output can carry instructions. These are recent vendor write-ups, not evidence of wide adoption. Sources: [Agentic Pipelines | Quality Gates for AI Coding Agents](https://www.sonarsource.com/resources/library/what-are-agentic-pipelines/) (Prasenjit Sarkar, Sonar, 10 November 2026), [Securing Agentic Coding: From Prompt to Pull Request](https://www.deepkeep.ai/blog/securing-agentic-coding-from-prompt-to-pull-request) (Yossi Altevet, DeepKeep, 11 November 2026). Both are added to the existing collapsed Updated November 2026 further-reading group. No new section was added. The protected audit-cap test was not edited. ([#104](https://github.com/adamsuk/line/issues/104))
 
 ## 2026-12-04
 
