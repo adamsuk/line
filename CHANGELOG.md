@@ -10,6 +10,10 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 - A new Observe recommendation, `run-traces`, next to `measure-factory` and `harness-evals`: record each agent run as an append-only execution trace (agent and model version, prompts and tools, each tool call, gate results, approvals, timing, cost) so a person can reconstruct why a change was made. Watch quality and cost from the traces, for example tokens per merged change, and turn a failed production run into a replayed eval, which is where `harness-evals` gets its cases. Labelled Cutting edge with limited evidence: two recent write-ups, no wide-adoption evidence. Sources: [Agentic Pipelines | Quality Gates for AI Coding Agents](https://www.sonarsource.com/resources/library/what-are-agentic-pipelines/) (Prasenjit Sarkar, Sonar, 10 November 2026), [Wiring Trace Capture Infrastructure to a Replay Eval Loop Without a Custom Harness](https://observabilitybrief.com/posts/wiring-trace-capture-infrastructure-to-a-replay-eval-loop-without-a-custom-harne) (Tomás Erhlich, Observability Brief, 13 November 2026). The Sonar further-reading entry, added for #104, now also notes this use; the Observability Brief source has a new entry in the collapsed 13 November 2026 group. The protected audit-cap test was not edited. ([#103](https://github.com/adamsuk/line/issues/103))
 
+### Changed
+
+- The pull-request `test` check and `agents.test_command` now also run `npm test` (every `scripts/**/*.test.mjs` plus the app-data tests), after the existing typecheck, lint and `test:factory` steps, so failures there stay visible. ([#144](https://github.com/adamsuk/line/issues/144))
+
 ## 2026-12-05
 
 ### Changed
