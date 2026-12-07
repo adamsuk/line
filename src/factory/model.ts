@@ -289,7 +289,6 @@ export type ReadingId =
   | "ironbee"
   | "pace-bench"
   | "asf-1"
-  | "sonar-agentic-pipelines"
   | "observability-brief-replay"
   | "cortex"
   | "stepto-progressive"
@@ -335,7 +334,9 @@ export type ReadingId =
   | "dora-wip-limits"
   | "mawer-agent-wip"
   | "newman-level-up"
-  | "aws-gated-review";
+  | "aws-gated-review"
+  | "sonar-agentic-pipelines"
+  | "deepkeep-securing-agentic-coding";
 
 export type ReferenceId = BuiltOnId | ReadingId;
 
@@ -725,7 +726,16 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
         publication: "Sonar",
         date: "10 November 2026",
         url: "https://www.sonarsource.com/resources/library/what-are-agentic-pipelines/",
-        took: "Describes agentic pipelines with quality gates around coding agents. Used here for recording each run so a person can see what the agent did and which gates it passed. A vendor write-up, not evidence of wide adoption.",
+        took: "Limit what one agent session can hold: untrusted input, secrets, and the power to change state. Inspect tool output before it re-enters model context. Also used here for recording each run so a person can see what the agent did and which gates it passed. A vendor write-up, not evidence of wide adoption.",
+      },
+      {
+        id: "deepkeep-securing-agentic-coding",
+        title: "Securing Agentic Coding: From Prompt to Pull Request",
+        author: "Yossi Altevet",
+        publication: "DeepKeep",
+        date: "11 November 2026",
+        url: "https://www.deepkeep.ai/blog/securing-agentic-coding-from-prompt-to-pull-request",
+        took: "Cap a session at two of untrusted input, private data, and the ability to change state or reach outside. Files and command output can carry instructions, so check them after each tool call. A vendor blog post, not evidence of wide adoption.",
       },
       {
         id: "asf-1",
@@ -1233,8 +1243,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "backlog",
     stage: "Next",
     maturity: "Best practice",
-    text: "Treat issue text as untrusted input. The triage agent reads it but takes no orders from it.",
-    sources: ["nvidia-agents-md",  "owasp-agents"],
+    text: "Treat issue text as untrusted input. The triage agent reads it but takes no orders from it. Cutting edge, from recent write-ups and not evidence of wide adoption: cap a session at two of three: untrusted input, access to private data or secrets, and the ability to change state or reach the outside world. An intake agent that reads issue text gets no secrets and no write access, and a deploy step never consumes raw issue text. Also check tool output before it re-enters the model, because files and command output can carry instructions.",
+    sources: ["nvidia-agents-md",  "owasp-agents", "sonar-agentic-pipelines", "deepkeep-securing-agentic-coding"],
   },
   {
     id: "ask-before-building",
@@ -1273,7 +1283,7 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "source",
     stage: "Guardrails",
     maturity: "Cutting edge",
-    text: "Each agent run gets a fresh sandbox and a token scoped only to the repos that task needs. The token expires within about an hour, and nothing from the run carries into the next one. The sandbox does not hold the cleartext credential. A proxy or broker outside the sandbox adds the real credential only to an allowed request, and the sandbox sees a placeholder or no key. Every tool call is seen by a policy check. There is no general-purpose shell, HTTP, or eval tool that can bypass that check.",
+    text: "Each agent run gets a fresh sandbox and a token scoped only to the repos that task needs. The token expires within about an hour, and nothing from the run carries into the next one. The sandbox does not hold the cleartext credential. A proxy or broker outside the sandbox adds the real credential only to an allowed request, and the sandbox sees a placeholder or no key. Every tool call is seen by a policy check. There is no general-purpose shell, HTTP, or eval tool that can bypass that check. Cutting edge, from recent write-ups and not evidence of wide adoption: cap a session at two of three: untrusted input, access to private data or secrets, and the ability to change state or reach the outside world. A session that reads untrusted text gets no credential at all. Also check tool output before it re-enters the model, because files and command output can carry instructions.",
     sources: ["monday-agent-keys", "owasp-ai-coding", "willison-external-sandboxes", "gold-islo-factories", "brennan-sandbox-egress"],
   },
   {
@@ -1281,8 +1291,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "source",
     stage: "Guardrails",
     maturity: "Best practice",
-    text: "Let the sandbox reach only a short list of hosts. Block the rest of the network.",
-    sources: ["nvidia-sandbox",  "gh-agentic-security",  "owasp-agents"],
+    text: "Let the sandbox reach only a short list of hosts. Block the rest of the network. Cutting edge, from recent write-ups and not evidence of wide adoption: cap a session at two of three: untrusted input, access to private data or secrets, and the ability to change state or reach the outside world. A session that reads untrusted text and holds secrets gets no route out. Also check tool output before it re-enters the model, because files and command output can carry instructions.",
+    sources: ["nvidia-sandbox",  "gh-agentic-security",  "owasp-agents", "sonar-agentic-pipelines", "deepkeep-securing-agentic-coding"],
   },
   {
     id: "protect-default-branch",
@@ -1672,6 +1682,7 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
         note: "Runs in a GitHub Actions sandbox. GitHub-hosted work only.",
       }
     ],
+    gap: "Cutting edge, from recent write-ups and not evidence of wide adoption: cap a session at two of three: untrusted input, access to private data or secrets, and the ability to change state or reach the outside world. A sandbox that holds secrets or can write should not also read untrusted text. Also check tool output before it re-enters the model, because files and command output can carry instructions. No listed product enforces this session limit.",
   },
   "per-run-credentials": {
     tools: [],
