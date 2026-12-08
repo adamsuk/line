@@ -6,6 +6,10 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ## 2026-12-07
 
+### Fixed
+
+- Restored the Grok PWA install-page assets the Nitro middleware serves: `public/__grok/icon-180.png` (a neutral 180x180 apple-touch icon) and `public/__grok/install/styles.css` (styles for `scripts/install-page.html`), so `nitro middleware and its bundled assets exist` passes. `scripts/grok-pwa-plugin.test.mjs` now runs in an empty temporary directory: its tests describe the plugin's defaults, but 8 of them read this repo's own `src/lib/og/site.json` (`"title": "Line"`), which overrode the title each test passed in. All 49 tests pass; no assertion changed. `.gitignore` now un-ignores just those two files; the rest of `public/__grok/` stays ignored. ([#142](https://github.com/adamsuk/line/issues/142))
+
 ### Added
 
 - A new Observe recommendation, `run-traces`, next to `measure-factory` and `harness-evals`: record each agent run as an append-only execution trace (agent and model version, prompts and tools, each tool call, gate results, approvals, timing, cost) so a person can reconstruct why a change was made. Watch quality and cost from the traces, for example tokens per merged change, and turn a failed production run into a replayed eval, which is where `harness-evals` gets its cases. Labelled Cutting edge with limited evidence: two recent write-ups, no wide-adoption evidence. Sources: [Agentic Pipelines | Quality Gates for AI Coding Agents](https://www.sonarsource.com/resources/library/what-are-agentic-pipelines/) (Prasenjit Sarkar, Sonar, 10 November 2026), [Wiring Trace Capture Infrastructure to a Replay Eval Loop Without a Custom Harness](https://observabilitybrief.com/posts/wiring-trace-capture-infrastructure-to-a-replay-eval-loop-without-a-custom-harne) (Tomás Erhlich, Observability Brief, 13 November 2026). The Sonar further-reading entry, added for #104, now also notes this use; the Observability Brief source has a new entry in the collapsed 13 November 2026 group. The protected audit-cap test was not edited. ([#103](https://github.com/adamsuk/line/issues/103))
