@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-08
+
+### Changed
+
+- Upgraded `@eslint/js` from 9 to 10 to match `eslint` 10. The new recommended config's `preserve-caught-error` rule flagged `scripts/write-atomic.mjs`, so the EXDEV error it rethrows now carries the original error as its `cause`. No rule was switched off and no behaviour changes. ([#156](https://github.com/adamsuk/line/issues/156))
+
 ## 2026-12-07
 
 ### Fixed
