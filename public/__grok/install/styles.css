@@ -1,0 +1,32 @@
+:root { color-scheme: dark; --fg: #fff; --muted: #8e8e93; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #000; color: var(--fg);
+  font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
+  padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom); }
+.powered { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 0; color: var(--muted); font-size: 14px; }
+.powered-brand { display: inline-flex; align-items: center; gap: 6px; color: var(--fg); font-weight: 600; }
+.grok-logo { width: 18px; height: 18px; }
+.content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.ob { position: relative; width: 100%; max-width: 320px; }
+.ob-img { display: block; width: 100%; height: auto; }
+.ob-ipad { display: none; }
+.copy { max-width: 420px; }
+h1 { margin: 0 0 16px; font-size: 26px; line-height: 1.2; font-weight: 700; }
+.steps { display: flex; flex-direction: column; gap: 12px; }
+.step { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.muted { color: var(--muted); }
+.glass { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.add-label { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,.12); }
+.plus-icon { width: 18px; height: 18px; }
+.step-ios27, .loc-ipad { display: none; }
+.content-desktop, .device-desktop .content:not(.content-desktop) { display: none; }
+.device-desktop .content-desktop { display: flex; }
+.desktop-note { color: var(--muted); margin: 0 0 20px; }
+.desktop-open { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--fg); color: #000; font-weight: 600; text-decoration: none; }
+.device-tablet .ob-phone, .device-tablet .loc-phone { display: none; }
+.device-tablet .ob-ipad, .device-tablet .loc-ipad { display: block; }
+.device-tablet .loc-ipad { display: inline; }
+.device-tablet .ob { max-width: 480px; }
+.ios-27-plus .step-ios27 { display: flex; }
+.ios-27-plus .step-ios-legacy { display: none; }
