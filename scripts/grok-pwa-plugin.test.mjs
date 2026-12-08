@@ -21,6 +21,12 @@ import { renderInstallPage } from "./grok-pwa-plugin.mjs";
 
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
+// These tests describe the plugin's defaults, so they run in an empty workspace.
+// Without this, a test that passes no cwd reads this repo's own
+// src/lib/og/site.json ("title": "Line"), which overrides the app name and
+// document title the test passes in. Files are read from TEMPLATE_ROOT.
+process.chdir(mkdtempSync(join(tmpdir(), "grok-pwa-test-cwd-")));
+
 test("injects before </head>", () => {
   const out = injectGrokPwaHead("<html><head><title>x</title></head><body></body></html>");
   assert.match(out, /rel="manifest"/);
