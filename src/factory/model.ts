@@ -277,6 +277,8 @@ export type ReadingId =
   | "gcloud-trusted-files"
   | "owasp-agents"
   | "owasp-ai-coding"
+  | "owasp-ai-coding-update"
+  | "anthropic-auto-mode"
   | "dora-roi"
   | "dora-small-batches"
   | "port-self-healing"
@@ -763,6 +765,24 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
         date: "Updated November 2026",
         url: "https://linearb.io/resources/ai-code-review-bottleneck",
         took: "Summarises that report: agentic pull requests wait 5.3 times longer for pickup than unassisted ones, 17.6 hours against 3.4 hours at the 75th percentile. Compare pickup time for agent-authored and human-authored pull requests on your own data. Page updated November 2026.",
+      },
+      {
+        id: "owasp-ai-coding-update",
+        title: "Secure Coding with AI Cheat Sheet (update of 28 November 2026)",
+        author: "OWASP",
+        publication: "OWASP Cheat Sheet Series",
+        date: "Updated 28 November 2026",
+        url: "https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html",
+        took: "Agent fetch tools such as web_fetch are egress: a URL can carry secrets or source out, so a fetch needs the same approval and destination checks as any other outbound call. After an untrusted fetch, roll back workspace changes and start a fresh session. A sub-agent that returns only short snippets is a partial mitigation. Enforce checks on commands, file edits, pushes, PRs and comments outside the agent's context.",
+      },
+      {
+        id: "anthropic-auto-mode",
+        title: "How we built Claude Code auto mode",
+        author: "Anthropic",
+        publication: "Anthropic Engineering",
+        date: "25 March 2026",
+        url: "https://www.anthropic.com/engineering/claude-code-auto-mode",
+        took: "Anthropic reports that users approve 93% of Claude Code permission prompts, so per-action prompts are a weak control. A vendor's own figure for its own product.",
       },
     ],
   },
@@ -1291,8 +1311,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "source",
     stage: "Guardrails",
     maturity: "Best practice",
-    text: "Let the sandbox reach only a short list of hosts. Block the rest of the network. Cutting edge, from recent write-ups and not evidence of wide adoption: cap a session at two of three: untrusted input, access to private data or secrets, and the ability to change state or reach the outside world. A session that reads untrusted text and holds secrets gets no route out. Also check tool output before it re-enters the model, because files and command output can carry instructions.",
-    sources: ["nvidia-sandbox",  "gh-agentic-security",  "owasp-agents", "sonar-agentic-pipelines", "deepkeep-securing-agentic-coding"],
+    text: "Let the sandbox reach only a short list of hosts. Block the rest of the network. Treat agent fetch tools such as web_fetch and other HTTP GET tools as egress: allowlist their destinations too, because a URL can leak secrets or source, and a fetch is not exempt from approval and destination checks. After an untrusted fetch, roll back workspace changes and start a fresh session. A sub-agent that returns only short snippets is a partial mitigation, not a fix. Cutting edge, from recent write-ups and not evidence of wide adoption: cap a session at two of three: untrusted input, access to private data or secrets, and the ability to change state or reach the outside world. A session that reads untrusted text and holds secrets gets no route out. Also check tool output before it re-enters the model, because files and command output can carry instructions.",
+    sources: ["nvidia-sandbox", "gh-agentic-security", "owasp-agents", "sonar-agentic-pipelines", "deepkeep-securing-agentic-coding", "owasp-ai-coding-update"],
   },
   {
     id: "protect-default-branch",
@@ -1307,8 +1327,8 @@ export const RECOMMENDATIONS: Recommendation[] = [
     station: "bench",
     stage: "Guardrails",
     maturity: "Best practice",
-    text: "Stage the agent's writes. Pushes, PRs, and comments pass a check with limits before they land.",
-    sources: ["gh-agentic-security",  "owasp-agents"],
+    text: "Stage the agent's writes. Commands, file edits, pushes, PRs, and comments pass a check with limits before they land. Run that check as a hook outside the agent's context, fail closed so an error or timeout blocks the action, and deploy it through managed settings so the agent cannot switch it off. Per-action approval prompts are not the main control: Anthropic reports 93% of Claude Code permission prompts are approved.",
+    sources: ["gh-agentic-security",  "owasp-agents", "owasp-ai-coding-update", "anthropic-auto-mode"],
   },
   {
     id: "owned-instructions",
