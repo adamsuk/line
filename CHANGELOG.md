@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-09
+
+### Removed
+
+- Removed the unused `recharts` dependency (`^2.13.0`) from `package.json` and `package-lock.json`, along with the transitive packages only it pulled in. `grep -r recharts src/` finds nothing, so there is no chart code to port to recharts 3. ([#158](https://github.com/adamsuk/line/issues/158))
+
 ## 2026-12-07
 
 ### Fixed
