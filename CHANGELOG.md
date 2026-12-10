@@ -16,6 +16,7 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ### Removed
 
+- Removed one test from `scripts/write-atomic.test.mjs`, "every hand-over the og skill prints is one this script accepts": it reads `.grok/skills/og/SKILL.md` and `.grok/skills/og/references/`, Grok template docs this repo has never shipped, so it could only fail with ENOENT. The 10 tests of `scripts/write-atomic.mjs` itself are unchanged and pass. ([#143](https://github.com/adamsuk/line/issues/143))
 - Removed three tests from `scripts/brand-check.test.mjs` that read `.grok/skills/og/SKILL.md` and `AGENTS.md`, Grok template docs this repo has never shipped (neither file is in its git history), so they could only fail with ENOENT: "SKILL.md and AGENTS.md name the marker path and bound this script uses", "the sections that own the brand-task prohibition never affirm a wait" and "SKILL.md tells the pass to self-check with the flag this CLI accepts". The 26 tests of `scripts/brand-check.mjs` itself are unchanged and pass. ([#141](https://github.com/adamsuk/line/issues/141))
 ### Changed
 
