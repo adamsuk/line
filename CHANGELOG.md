@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-11
+
+### Added
+
+- `.github/workflows/pages.yml` now attests the GitHub Pages artifact (`artifact.tar` from `actions/upload-pages-artifact`) with SHA-pinned `actions/attest-build-provenance` (v4.2.2). The step runs only on pushes to main (`github.event_name == 'push'`, so not on `pull_request` or `workflow_dispatch`) and has no `continue-on-error`. The `build` job gets `attestations: write` alongside its existing permissions, and its harden-runner allowlist gains the sigstore and GitHub TUF hosts. The deploy job and artifact retention are unchanged. ([#159](https://github.com/adamsuk/line/issues/159))
+
 ## 2026-12-07
 
 ### Fixed
