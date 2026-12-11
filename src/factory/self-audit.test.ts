@@ -454,7 +454,7 @@ test("review-refuse links helpers-not-clearance and measure-review-bot stays adv
   assert.ok(bot);
   assert.equal(
     bot.text,
-    "Track how often people accept the review bot's comments, and test it on bugs you already know. Keep the bot advisory, not a required merge check, until it has been measured on known defects. The PR description can mislead it, so read its summary as a claim. Test it again when the model changes. Rankings move within months. Several independent benchmarks back this, but wide adoption is not shown yet.",
+    "Track how often people accept the review bot's comments, and test it on bugs you already know. Keep the bot advisory, not a required merge check, until it has been measured on known defects. The PR description can mislead it, so read its summary as a claim. Test it again when the model changes. Rankings move within months. Several independent benchmarks back this, but wide adoption is not shown yet. Cutting edge, from one new benchmark and not evidence of wide adoption: also test it on real changes that introduced a security flaw. In SecPRBench (24 October 2026), 265 tasks from nine critical systems such as Firefox, V8 and OpenSSL, recall ranged from 32.5% to 78.1% across eight models, and in 68% of misses the bot commented on the right file but argued the wrong mechanism, so check the reason it gives, not only where it points.",
   );
   assert.deepEqual(bot.sources, [
     "crbugbench",
@@ -463,6 +463,7 @@ test("review-refuse links helpers-not-clearance and measure-review-bot stays adv
     "review-bench-rots",
     "ironbee",
     "vacic-software-factory",
+    "secprbench",
   ]);
 
   const ids = RECOMMENDATIONS.map((r) => r.id);
