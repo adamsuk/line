@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-11
+
+### Changed
+
+- Upgraded `@tanstack/react-table` from 8.21.3 to 9.3.1 (`package.json` and `package-lock.json`), superseding Dependabot PR #162. No source, type or test file in this repo imports the package, so there was no v9 API usage to migrate and behaviour is unchanged. ([#165](https://github.com/adamsuk/line/issues/165))
+
 ## 2026-12-07
 
 ### Fixed
