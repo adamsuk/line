@@ -340,7 +340,9 @@ export type ReadingId =
   | "goel-over-edit"
   | "aws-gated-review"
   | "sonar-agentic-pipelines"
-  | "deepkeep-securing-agentic-coding";
+  | "deepkeep-securing-agentic-coding"
+  | "nist-ai-rmf"
+  | "claude-code-hooks";
 
 export type ReferenceId = BuiltOnId | ReadingId;
 
@@ -849,6 +851,24 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
   {
     heading: "Earlier, still current",
     refs: [
+      {
+        id: "nist-ai-rmf",
+        title: "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+        author: "NIST",
+        publication: "NIST",
+        date: "26 January 2023",
+        url: "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+        took: "The Manage function expects mechanisms to supersede, disengage or deactivate an AI system that behaves outside its intended use, with responsibility assigned to a person. General AI risk guidance, not specific to coding agents.",
+      },
+      {
+        id: "claude-code-hooks",
+        title: "Hooks reference",
+        author: "Anthropic",
+        publication: "Claude Code docs",
+        date: "Undated",
+        url: "https://code.claude.com/docs/en/hooks",
+        took: "Hooks run as commands outside the model and can block a tool call before it runs, so a stop rule does not depend on the agent following a prompt. The same docs describe pressing Esc to interrupt Claude mid-action. A vendor's docs for one product.",
+      },
       {
         id: "ambig-swe",
         title: "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering",
@@ -1391,6 +1411,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["goel-over-edit"],
   },
   {
+    id: "halt-redirect-agent",
+    station: "bench",
+    stage: "Guardrails",
+    maturity: "Best practice",
+    text: "A person can interrupt or redirect a running coding agent before it finishes a change, at a layer the agent cannot override. A line in the prompt is not enough: use the agent tool's own interrupt (for example Esc in Claude Code), a pre-tool hook or permission rule that blocks a call from outside the model, and a way to cancel the run and revoke its credentials from the platform. Name who may pull the stop and test it before you rely on it. Frameworks such as NIST AI RMF ask for the same: a mechanism to supersede, disengage or deactivate an AI system, with a named owner.",
+    sources: ["nist-ai-rmf", "claude-code-hooks", "owasp-agents"],
+  },
+  {
     id: "checks-not-claims",
     station: "gate",
     stage: "Start",
@@ -1813,6 +1841,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
       }
     ],
     gap: "A skip added in the test file itself, or a test that silently stops running, needs a CI check that fails on skipped or missing tests.",
+  },
+  "halt-redirect-agent": {
+    tools: [],
+    gap: "No listed product was checked for a person-held halt that the agent cannot override across agent tools. Use each tool's interrupt and hook or permission rules, and cancel the run and revoke its token from your platform.",
   },
   "prune-unneeded-edits": {
     tools: [],

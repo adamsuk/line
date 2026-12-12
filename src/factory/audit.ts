@@ -53,6 +53,7 @@ export const AUDIT_EVIDENCE: Record<StationId, { evidence: string[]; access: str
       "Agent instruction files (AGENTS.md, copilot-instructions and the like) and whether CODEOWNERS covers them",
       "How agent writes land: as PRs or staged outputs, never straight to main",
       "Whether work orders are small, one change each, and whether a separate QA agent tries to break the change",
+      "Whether a halt or interrupt mechanism exists: a person can stop or redirect a running agent, through the tool's interrupt or a hook, permission rule, or run cancel that the agent cannot override, and who may use it",
     ],
     access: [
       "Repo files: instruction files, CODEOWNERS",
