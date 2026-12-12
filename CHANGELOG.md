@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-12
+
+### Added
+
+- A new Bench recommendation, `halt-redirect-agent`: a person can interrupt or redirect a running coding agent before it finishes a change, at a layer the agent cannot override (the tool's interrupt, a pre-tool hook or permission rule, a run cancel with credential revocation), not only a prompt instruction. Labelled Best practice. No listed tool was checked for it, so the entry names a gap. The station 03 audit evidence now asks whether a halt or interrupt mechanism exists and who may use it. Sources: [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) (NIST, 26 January 2023), [Hooks reference](https://code.claude.com/docs/en/hooks) (Anthropic, Claude Code docs, undated), and the existing OWASP AI Agent and MCP Security entry. Existing tests: none changed; new tests only. ([#75](https://github.com/adamsuk/line/issues/75))
+
 ## 2026-12-07
 
 ### Fixed

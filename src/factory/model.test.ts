@@ -353,3 +353,15 @@ test("egress-allowlist and staged-writes cover fetch egress and out-of-context h
   assert.match(urls, /cheatsheetseries\.owasp\.org/);
   assert.match(urls, /anthropic\.com/);
 });
+
+test("halt-redirect-agent is a dated, sourced Bench recommendation and the audit asks about a halt mechanism", async () => {
+  const rec = RECOMMENDATIONS.find((r) => r.id === "halt-redirect-agent");
+  assert.ok(rec);
+  assert.equal(rec.station, "bench");
+  assert.match(rec.text, /cannot override/);
+  const refs = FURTHER_READING.flatMap((g) => g.refs).filter((r) => rec.sources.includes(r.id as never));
+  assert.ok(refs.some((r) => r.id === "nist-ai-rmf" && r.date === "26 January 2023"));
+  assert.ok(refs.some((r) => r.id === "claude-code-hooks"));
+  const { AUDIT_EVIDENCE } = await import("./audit.ts");
+  assert.ok(AUDIT_EVIDENCE.bench.evidence.some((e) => /halt or interrupt mechanism/.test(e)));
+});
