@@ -4,7 +4,7 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## 2026-12-11
+## 2026-12-13
 
 ### Added
 
