@@ -337,8 +337,10 @@ export type ReadingId =
   | "dora-wip-limits"
   | "mawer-agent-wip"
   | "newman-level-up"
+  | "goel-over-edit"
   | "aws-gated-review"
   | "sonar-agentic-pipelines"
+  | "sre-postmortem-culture"
   | "deepkeep-securing-agentic-coding";
 
 export type ReferenceId = BuiltOnId | ReadingId;
@@ -777,6 +779,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
         took: "Summarises that report: agentic pull requests wait 5.3 times longer for pickup than unassisted ones, 17.6 hours against 3.4 hours at the 75th percentile. Compare pickup time for agent-authored and human-authored pull requests on your own data. Page updated November 2026.",
       },
       {
+        id: "goel-over-edit",
+        title: "How Much Do Coding Agents Over-Edit, and Why?",
+        author: "Goel, Steenhoek and Hu",
+        publication: "arXiv",
+        date: "25 November 2026",
+        url: "https://arxiv.org/abs/2611.34875",
+        took: "Extra agent lines are mostly tests (61%) and docs (13%), so a bigger patch is not automatically sloppy. About 11% of agent code units were unneeded, and 89% of those changed behaviour. A harness prune using the visible tests had 67% recall and 46% precision, and 89% of pruned patches still resolved the task. The agent's own self-audit had 66% precision and 36% recall. Agent-added tests caught 68% of injected bugs against 77% for the task's tests, and 5% were caught only by agent tests, so they are not automatically waste. One empirical study, not wide practice.",
+      },
+      {
         id: "owasp-ai-coding-update",
         title: "Secure Coding with AI Cheat Sheet (update of 28 November 2026)",
         author: "OWASP",
@@ -839,6 +850,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
   {
     heading: "Earlier, still current",
     refs: [
+      {
+        id: "sre-postmortem-culture",
+        title: "Postmortem Culture: Learning from Failure",
+        author: "John Lunney and Sue Lueder, edited by Gary O'Connor",
+        publication: "Site Reliability Engineering (Google, O'Reilly)",
+        date: "2016",
+        url: "https://sre.google/sre-book/postmortem-culture/",
+        took: "A postmortem is blameless: it names contributing causes without pointing at a person or team, so people report problems instead of hiding them. Focus on what the system allowed, then record action items with owners.",
+      },
       {
         id: "ambig-swe",
         title: "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering",
@@ -1373,6 +1393,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["impossiblebench",  "hacktrace",  "spec-sign-off"],
   },
   {
+    id: "prune-unneeded-edits",
+    station: "bench",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "After the agent finishes and before review, prune or flag edits the task did not need, above all code that changes behaviour. One study (arXiv 2611.34875, 25 November 2026) found about 11% of agent code units unneeded, and 89% of those changed behaviour. Pruning by a harness that reran the visible tests had 67% recall and 46% precision, and 89% of pruned patches still resolved the task. The agent's own self-audit had 66% precision and 36% recall, so treat a prune as a flag for a person, not a verdict. A larger agent patch is not automatically sloppy: the extra lines were mostly tests (61%) and docs (13%). Agent-added tests are not automatically waste either: they caught 68% of injected bugs against 77% for the task's tests, and 5% only they caught. This is one empirical study, not wide practice. It does not loosen the rule above that a change editing, skipping, or deleting an existing test goes to a person.",
+    sources: ["goel-over-edit"],
+  },
+  {
     id: "checks-not-claims",
     station: "gate",
     stage: "Start",
@@ -1493,6 +1521,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["dx-q3-2026", "enterprise-2x", "meta-ai-review", "dora-wip-limits", "mawer-agent-wip", "newman-level-up"],
   },
   {
+    id: "review-unneeded-edits",
+    station: "review",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "When reading an agent patch, ask which edits the task did not need, especially code that changes behaviour, and ask for them to be pruned or flagged before approval. One study (arXiv 2611.34875, 25 November 2026) found about 11% of agent code units unneeded, 89% of them behaviour-changing. Size alone is a poor signal: the extra lines were mostly tests (61%) and docs (13%), and agent-added tests are not automatically waste. Do not rely on the agent's self-audit to find the rest, which had 66% precision and 36% recall in that study. This is one empirical study, not wide practice.",
+    sources: ["goel-over-edit"],
+  },
+  {
     id: "review-record",
     station: "review",
     stage: "Next",
@@ -1611,6 +1647,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     maturity: "Cutting edge",
     text: "A record agent writes down what actually happened for each change: what shipped, what the signal showed, and what is left undone. The next work order starts from that record.",
     sources: ["savkin", "iusztin"],
+  },
+  {
+    id: "blameless-postmortem",
+    station: "loop",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "After an incident, run a blameless postmortem: write down the timeline, the contributing causes and the action items, without naming a person as the cause. This is not the same as record-what-happened, where a record agent notes what shipped after a normal change. When an agent caused the incident, ask which guardrail was missing or bypassed (a gate, a permission, a sandbox limit, a protected path), not who approved the change. A person approved it with the information and checks they had, so the fix is a stronger guardrail with an owner, not a warning to the approver. The blameless method is long established in site reliability work (Google SRE book, 2016). Applying it to agent-caused incidents is our extension of that method: no source found tests it for agents.",
+    sources: ["sre-postmortem-culture"],
   },
   {
     id: "audit-with-mcp",
@@ -1787,6 +1831,14 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
       }
     ],
     gap: "A skip added in the test file itself, or a test that silently stops running, needs a CI check that fails on skipped or missing tests.",
+  },
+  "prune-unneeded-edits": {
+    tools: [],
+    gap: "No tool found prunes unneeded edits reliably. Rerun the visible tests after a prune, and have a person read every behaviour-changing edit that is flagged.",
+  },
+  "review-unneeded-edits": {
+    tools: [],
+    gap: "No tool found tells a needed edit from an unneeded one. A person reads the flagged edits against the task.",
   },
   "checks-not-claims": {
     tools: [
@@ -2151,6 +2203,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
   "record-what-happened": {
     tools: [],
     gap: "No listed product was checked for a record agent. It is a workflow step that writes the record into the repo or the work order.",
+  },
+  "blameless-postmortem": {
+    tools: [],
+    gap: "No listed product was checked for running blameless postmortems on agent-caused incidents. It is a team practice: a written template and a review meeting, with the action items filed as work orders.",
   },
   "spec-drift": {
     tools: [
