@@ -10,6 +10,12 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 - Upgraded `@tanstack/react-table` from 8.21.3 to 9.3.1 (`package.json` and `package-lock.json`), superseding Dependabot PR #162. No source, type or test file in this repo imports the package, so there was no v9 API usage to migrate and behaviour is unchanged. ([#165](https://github.com/adamsuk/line/issues/165))
 
+## 2026-12-12
+
+### Added
+
+- A new Return recommendation, `blameless-postmortem`, next to `record-what-happened`: after an incident, run a blameless postmortem, and for an agent-caused incident ask which guardrail was missing or bypassed, not who approved the change. It is distinct from `record-what-happened`, which is unchanged. Labelled Cutting edge: the blameless method is long established, but no source found tests it for agents. Source: [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) (Google SRE book, 2016), added to the Earlier, still current further-reading group. `src/factory/audit.ts` was not edited, and no existing assertion changed. The guide version is now 2026-12-12. ([#77](https://github.com/adamsuk/line/issues/77))
+
 ## 2026-12-07
 
 ### Fixed
@@ -19,6 +25,7 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 ### Added
 
 - A new Observe recommendation, `run-traces`, next to `measure-factory` and `harness-evals`: record each agent run as an append-only execution trace (agent and model version, prompts and tools, each tool call, gate results, approvals, timing, cost) so a person can reconstruct why a change was made. Watch quality and cost from the traces, for example tokens per merged change, and turn a failed production run into a replayed eval, which is where `harness-evals` gets its cases. Labelled Cutting edge with limited evidence: two recent write-ups, no wide-adoption evidence. Sources: [Agentic Pipelines | Quality Gates for AI Coding Agents](https://www.sonarsource.com/resources/library/what-are-agentic-pipelines/) (Prasenjit Sarkar, Sonar, 10 November 2026), [Wiring Trace Capture Infrastructure to a Replay Eval Loop Without a Custom Harness](https://observabilitybrief.com/posts/wiring-trace-capture-infrastructure-to-a-replay-eval-loop-without-a-custom-harne) (Tomás Erhlich, Observability Brief, 13 November 2026). The Sonar further-reading entry, added for #104, now also notes this use; the Observability Brief source has a new entry in the collapsed 13 November 2026 group. The protected audit-cap test was not edited. ([#103](https://github.com/adamsuk/line/issues/103))
+- Two Cutting edge recommendations on pruning or flagging unneeded edits after the agent finishes and before review: `prune-unneeded-edits` in Bench, next to `tests-out-of-reach`, and `review-unneeded-edits` in Review, on what a person should look at in an agent patch. Why: in one study, about 11% of agent code units were unneeded and 89% of those changed behaviour, and a harness prune with the visible tests had 67% recall and 46% precision, while the agent's own self-audit had 66% precision and 36% recall. The text also says a larger agent patch is not automatically sloppy (extra lines were mostly tests, 61%, and docs, 13%) and agent-added tests are not automatically waste (68% of injected bugs caught against 77% for task tests, 5% only by agent tests). It is one empirical study, not wide practice. `tests-out-of-reach` is unchanged. Source: [How Much Do Coding Agents Over-Edit, and Why?](https://arxiv.org/abs/2611.34875) (Goel, Steenhoek and Hu, arXiv, 25 November 2026), added to the existing collapsed Updated November 2026 further-reading group, with its own date, 25 November 2026. No existing assertion was changed, and the protected audit-cap test was not edited. ([#123](https://github.com/adamsuk/line/issues/123))
 
 ### Removed
 
