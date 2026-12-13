@@ -340,6 +340,7 @@ export type ReadingId =
   | "goel-over-edit"
   | "aws-gated-review"
   | "sonar-agentic-pipelines"
+  | "sre-postmortem-culture"
   | "deepkeep-securing-agentic-coding";
 
 export type ReferenceId = BuiltOnId | ReadingId;
@@ -849,6 +850,15 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
   {
     heading: "Earlier, still current",
     refs: [
+      {
+        id: "sre-postmortem-culture",
+        title: "Postmortem Culture: Learning from Failure",
+        author: "John Lunney and Sue Lueder, edited by Gary O'Connor",
+        publication: "Site Reliability Engineering (Google, O'Reilly)",
+        date: "2016",
+        url: "https://sre.google/sre-book/postmortem-culture/",
+        took: "A postmortem is blameless: it names contributing causes without pointing at a person or team, so people report problems instead of hiding them. Focus on what the system allowed, then record action items with owners.",
+      },
       {
         id: "ambig-swe",
         title: "Ambig-SWE: Interactive Agents to Overcome Underspecificity in Software Engineering",
@@ -1639,6 +1649,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["savkin", "iusztin"],
   },
   {
+    id: "blameless-postmortem",
+    station: "loop",
+    stage: "Next",
+    maturity: "Cutting edge",
+    text: "After an incident, run a blameless postmortem: write down the timeline, the contributing causes and the action items, without naming a person as the cause. This is not the same as record-what-happened, where a record agent notes what shipped after a normal change. When an agent caused the incident, ask which guardrail was missing or bypassed (a gate, a permission, a sandbox limit, a protected path), not who approved the change. A person approved it with the information and checks they had, so the fix is a stronger guardrail with an owner, not a warning to the approver. The blameless method is long established in site reliability work (Google SRE book, 2016). Applying it to agent-caused incidents is our extension of that method: no source found tests it for agents.",
+    sources: ["sre-postmortem-culture"],
+  },
+  {
     id: "audit-with-mcp",
     station: "loop",
     stage: "Later",
@@ -2185,6 +2203,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
   "record-what-happened": {
     tools: [],
     gap: "No listed product was checked for a record agent. It is a workflow step that writes the record into the repo or the work order.",
+  },
+  "blameless-postmortem": {
+    tools: [],
+    gap: "No listed product was checked for running blameless postmortems on agent-caused incidents. It is a team practice: a written template and a review meeting, with the action items filed as work orders.",
   },
   "spec-drift": {
     tools: [
