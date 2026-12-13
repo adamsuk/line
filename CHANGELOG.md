@@ -8,6 +8,7 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ### Changed
 
+- Upgraded `globals` from 15.15.0 to 17.15.0 (range `^17.15.0`), superseding Dependabot's [#132](https://github.com/adamsuk/line/pull/132). `npm run lint` passes with no config or source changes and no rules disabled. ([#157](https://github.com/adamsuk/line/issues/157))
 - Upgraded `@hookform/resolvers` from 5.9.1 to 7.0.13 (range `^7.0.12`), superseding Dependabot's [#163](https://github.com/adamsuk/line/pull/163). No source file imports the package, so no code changes were needed and existing tests cover the build. ([#166](https://github.com/adamsuk/line/issues/166))
 
 ## 2026-12-12
