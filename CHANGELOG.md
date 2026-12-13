@@ -10,6 +10,12 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 - Upgraded `@hookform/resolvers` from 5.9.1 to 7.0.13 (range `^7.0.12`), superseding Dependabot's [#163](https://github.com/adamsuk/line/pull/163). No source file imports the package, so no code changes were needed and existing tests cover the build. ([#166](https://github.com/adamsuk/line/issues/166))
 
+## 2026-12-12
+
+### Added
+
+- A new Return recommendation, `blameless-postmortem`, next to `record-what-happened`: after an incident, run a blameless postmortem, and for an agent-caused incident ask which guardrail was missing or bypassed, not who approved the change. It is distinct from `record-what-happened`, which is unchanged. Labelled Cutting edge: the blameless method is long established, but no source found tests it for agents. Source: [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) (Google SRE book, 2016), added to the Earlier, still current further-reading group. `src/factory/audit.ts` was not edited, and no existing assertion changed. The guide version is now 2026-12-12. ([#77](https://github.com/adamsuk/line/issues/77))
+
 ## 2026-12-07
 
 ### Fixed
