@@ -50,7 +50,7 @@
     "@tanstack/react-query": "^5.108.2",
     "@tanstack/react-router": "^1.170.46",
     "@tanstack/react-start": "^1.169.7",
-    "@tanstack/react-table": "^8.21.0",
+    "@tanstack/react-table": "^9.3.1",
     "@tanstack/router-plugin": "^1.168.0",
     "@vitejs/plugin-react": "^6.3.0",
     "class-variance-authority": "^0.7.1",
@@ -58,7 +58,7 @@
     "cmdk": "^1.1.1",
     "date-fns": "^4.0.0",
     "lightningcss": "^1.28.0",
-    "lucide-react": "^0.510.0",
+    "lucide-react": "^1.0.0",
     "nitro": "3.0.260610-beta",
     "pg": "^8.16.3",
     "react": "^19.3.1",
@@ -78,7 +78,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@eslint/js": "^9.20.0",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.16.5",
     "@types/pg": "^8.11.10",
     "@types/react": "^19.2.0",

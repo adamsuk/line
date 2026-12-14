@@ -4,6 +4,31 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-14
+
+### Changed
+
+- Upgraded `lucide-react` from 0.510 to 1.x (`@vitejs/plugin-react` is already at 6). `package-lock.json` changed: protected path, maintainer review and merge required. ([adamsuk/line#65](https://github.com/adamsuk/line/issues/65))
+- The `test` workflow (`.github/workflows/test.yml`) now also runs on push to `main`, so the check reruns on the commit that lands. Same steps (typecheck, lint, `npm run test:factory`); `npm test` stays out (line#62). Protected path (CI config): maintainer review requested. ([adamsuk/software-factory#118](https://github.com/adamsuk/software-factory/issues/118))
+
+## 2026-12-13
+
+### Added
+
+- `.github/workflows/pages.yml` now attests the GitHub Pages artifact (`artifact.tar` from `actions/upload-pages-artifact`) with SHA-pinned `actions/attest-build-provenance` (v4.2.2). The step runs only on pushes to main (`github.event_name == 'push'`, so not on `pull_request` or `workflow_dispatch`) and has no `continue-on-error`. The `build` job gets `attestations: write` alongside its existing permissions, and its harden-runner allowlist gains the sigstore and GitHub TUF hosts. The deploy job and artifact retention are unchanged. ([#159](https://github.com/adamsuk/line/issues/159))
+
+## 2026-12-13
+
+### Changed
+
+- Upgraded `@eslint/js` from 9 to 10 to match `eslint` 10. The new recommended config's `preserve-caught-error` rule flagged `scripts/write-atomic.mjs`, so the EXDEV error it rethrows now carries the original error as its `cause`. No rule was switched off and no behaviour changes. ([#156](https://github.com/adamsuk/line/issues/156))
+
+## 2026-12-13
+
+### Changed
+
+- Upgraded `@tanstack/react-table` from 8.21.3 to 9.3.1 (`package.json` and `package-lock.json`), superseding Dependabot PR #162. No source, type or test file in this repo imports the package, so there was no v9 API usage to migrate and behaviour is unchanged. ([#165](https://github.com/adamsuk/line/issues/165))
+
 ## 2026-12-13
 
 ### Changed
@@ -16,6 +41,7 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 ### Added
 
 - A new Return recommendation, `blameless-postmortem`, next to `record-what-happened`: after an incident, run a blameless postmortem, and for an agent-caused incident ask which guardrail was missing or bypassed, not who approved the change. It is distinct from `record-what-happened`, which is unchanged. Labelled Cutting edge: the blameless method is long established, but no source found tests it for agents. Source: [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) (Google SRE book, 2016), added to the Earlier, still current further-reading group. `src/factory/audit.ts` was not edited, and no existing assertion changed. The guide version is now 2026-12-12. ([#77](https://github.com/adamsuk/line/issues/77))
+- A new Bench recommendation, `halt-redirect-agent`: a person can interrupt or redirect a running coding agent before it finishes a change, at a layer the agent cannot override (the tool's interrupt, a pre-tool hook or permission rule, a run cancel with credential revocation), not only a prompt instruction. Labelled Best practice. No listed tool was checked for it, so the entry names a gap. The station 03 audit evidence now asks whether a halt or interrupt mechanism exists and who may use it. Sources: [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) (NIST, 26 January 2023), [Hooks reference](https://code.claude.com/docs/en/hooks) (Anthropic, Claude Code docs, undated), and the existing OWASP AI Agent and MCP Security entry. Existing tests: none changed; new tests only. ([#75](https://github.com/adamsuk/line/issues/75))
 
 ## 2026-12-07
 
