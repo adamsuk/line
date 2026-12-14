@@ -4,6 +4,12 @@ All notable changes to Line are recorded here. The format follows [Keep a Change
 
 Research-driven entries say what changed, why, and which sources back it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## 2026-12-14
+
+### Changed
+
+- The `test` workflow (`.github/workflows/test.yml`) now also runs on push to `main`, so the check reruns on the commit that lands. Same steps (typecheck, lint, `npm run test:factory`); `npm test` stays out (line#62). Protected path (CI config): maintainer review requested. ([adamsuk/software-factory#118](https://github.com/adamsuk/software-factory/issues/118))
+
 ## 2026-12-13
 
 ### Added
