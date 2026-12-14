@@ -6,6 +6,12 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ## 2026-12-13
 
+### Added
+
+- `.github/workflows/pages.yml` now attests the GitHub Pages artifact (`artifact.tar` from `actions/upload-pages-artifact`) with SHA-pinned `actions/attest-build-provenance` (v4.2.2). The step runs only on pushes to main (`github.event_name == 'push'`, so not on `pull_request` or `workflow_dispatch`) and has no `continue-on-error`. The `build` job gets `attestations: write` alongside its existing permissions, and its harden-runner allowlist gains the sigstore and GitHub TUF hosts. The deploy job and artifact retention are unchanged. ([#159](https://github.com/adamsuk/line/issues/159))
+
+## 2026-12-13
+
 ### Changed
 
 - Upgraded `@eslint/js` from 9 to 10 to match `eslint` 10. The new recommended config's `preserve-caught-error` rule flagged `scripts/write-atomic.mjs`, so the EXDEV error it rethrows now carries the original error as its `cause`. No rule was switched off and no behaviour changes. ([#156](https://github.com/adamsuk/line/issues/156))
