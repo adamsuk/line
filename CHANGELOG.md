@@ -10,11 +10,18 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 - The Pages workflow now sets `retention-days: 7` on `actions/upload-pages-artifact`, so a deploy approved more than a day after its build no longer fails with "No artifacts named github-pages were found". Protected-path change (CI config), approved by the maintainer. ([software-factory#593](https://github.com/adamsuk/software-factory/issues/593))
 
+## 2026-12-13
+
+### Changed
+
+- Upgraded `@hookform/resolvers` from 5.9.1 to 7.0.13 (range `^7.0.12`), superseding Dependabot's [#163](https://github.com/adamsuk/line/pull/163). No source file imports the package, so no code changes were needed and existing tests cover the build. ([#166](https://github.com/adamsuk/line/issues/166))
+
 ## 2026-12-12
 
 ### Added
 
 - A new Return recommendation, `blameless-postmortem`, next to `record-what-happened`: after an incident, run a blameless postmortem, and for an agent-caused incident ask which guardrail was missing or bypassed, not who approved the change. It is distinct from `record-what-happened`, which is unchanged. Labelled Cutting edge: the blameless method is long established, but no source found tests it for agents. Source: [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) (Google SRE book, 2016), added to the Earlier, still current further-reading group. `src/factory/audit.ts` was not edited, and no existing assertion changed. The guide version is now 2026-12-12. ([#77](https://github.com/adamsuk/line/issues/77))
+- A new Bench recommendation, `halt-redirect-agent`: a person can interrupt or redirect a running coding agent before it finishes a change, at a layer the agent cannot override (the tool's interrupt, a pre-tool hook or permission rule, a run cancel with credential revocation), not only a prompt instruction. Labelled Best practice. No listed tool was checked for it, so the entry names a gap. The station 03 audit evidence now asks whether a halt or interrupt mechanism exists and who may use it. Sources: [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) (NIST, 26 January 2023), [Hooks reference](https://code.claude.com/docs/en/hooks) (Anthropic, Claude Code docs, undated), and the existing OWASP AI Agent and MCP Security entry. Existing tests: none changed; new tests only. ([#75](https://github.com/adamsuk/line/issues/75))
 
 ## 2026-12-07
 
