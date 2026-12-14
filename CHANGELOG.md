@@ -14,6 +14,12 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ### Changed
 
+- Upgraded `@tanstack/react-table` from 8.21.3 to 9.3.1 (`package.json` and `package-lock.json`), superseding Dependabot PR #162. No source, type or test file in this repo imports the package, so there was no v9 API usage to migrate and behaviour is unchanged. ([#165](https://github.com/adamsuk/line/issues/165))
+
+## 2026-12-13
+
+### Changed
+
 - Upgraded `@hookform/resolvers` from 5.9.1 to 7.0.13 (range `^7.0.12`), superseding Dependabot's [#163](https://github.com/adamsuk/line/pull/163). No source file imports the package, so no code changes were needed and existing tests cover the build. ([#166](https://github.com/adamsuk/line/issues/166))
 
 ## 2026-12-12
