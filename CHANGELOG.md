@@ -8,6 +8,7 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ### Changed
 
+- Upgraded `lucide-react` from 0.510 to 1.x (`@vitejs/plugin-react` is already at 6). `package-lock.json` changed: protected path, maintainer review and merge required. ([adamsuk/line#65](https://github.com/adamsuk/line/issues/65))
 - The `test` workflow (`.github/workflows/test.yml`) now also runs on push to `main`, so the check reruns on the commit that lands. Same steps (typecheck, lint, `npm run test:factory`); `npm test` stays out (line#62). Protected path (CI config): maintainer review requested. ([adamsuk/software-factory#118](https://github.com/adamsuk/software-factory/issues/118))
 
 ## 2026-12-13
