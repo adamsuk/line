@@ -12,6 +12,7 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ### Changed
 
+- Upgraded `lucide-react` from 0.510 to 1.x (`@vitejs/plugin-react` is already at 6). `package-lock.json` changed: protected path, maintainer review and merge required. ([adamsuk/line#65](https://github.com/adamsuk/line/issues/65))
 - The `test` workflow (`.github/workflows/test.yml`) now also runs on push to `main`, so the check reruns on the commit that lands. Same steps (typecheck, lint, `npm run test:factory`); `npm test` stays out (line#62). Protected path (CI config): maintainer review requested. ([adamsuk/software-factory#118](https://github.com/adamsuk/software-factory/issues/118))
 
 ## 2026-12-13
@@ -36,6 +37,7 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ### Changed
 
+- Upgraded `globals` from 15.15.0 to 17.15.0 (range `^17.15.0`), superseding Dependabot's [#132](https://github.com/adamsuk/line/pull/132). `npm run lint` passes with no config or source changes and no rules disabled. ([#157](https://github.com/adamsuk/line/issues/157))
 - Upgraded `@hookform/resolvers` from 5.9.1 to 7.0.13 (range `^7.0.12`), superseding Dependabot's [#163](https://github.com/adamsuk/line/pull/163). No source file imports the package, so no code changes were needed and existing tests cover the build. ([#166](https://github.com/adamsuk/line/issues/166))
 
 ## 2026-12-12
