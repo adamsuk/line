@@ -6,6 +6,10 @@ Research-driven entries say what changed, why, and which sources back it. See [C
 
 ## 2026-12-14
 
+### Added
+
+- Station 08 (Observe) recommendation `define-slos`: define SLOs on user-facing outcomes and alert on sustained error-budget burn, not raw thresholds. Sources: Google SRE book "Service Level Objectives" (2016), SRE Workbook "Alerting on SLOs" (2018), and DORA "Monitoring and observability" (undated, read 14 December 2026). Tools: none listed, gap named. Guide version bumped by this entry. `audit.ts` already lists SLOs in station 08 evidence, so it is unchanged. ([#76](https://github.com/adamsuk/line/issues/76))
+
 ### Changed
 
 - Upgraded `lucide-react` from 0.510 to 1.x (`@vitejs/plugin-react` is already at 6). `package-lock.json` changed: protected path, maintainer review and merge required. ([adamsuk/line#65](https://github.com/adamsuk/line/issues/65))
