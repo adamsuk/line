@@ -341,6 +341,9 @@ export type ReadingId =
   | "aws-gated-review"
   | "sonar-agentic-pipelines"
   | "sre-postmortem-culture"
+  | "sre-slo-chapter"
+  | "sre-workbook-alerting-slos"
+  | "dora-monitoring-observability"
   | "deepkeep-securing-agentic-coding"
   | "nist-ai-rmf"
   | "claude-code-hooks";
@@ -852,6 +855,33 @@ export const FURTHER_READING: { heading: string; collapsed?: boolean; refs: Refe
   {
     heading: "Earlier, still current",
     refs: [
+      {
+        id: "sre-slo-chapter",
+        title: "Service Level Objectives",
+        author: "Chris Jones, Jason Hickey, Ben Treynor and others",
+        publication: "Site Reliability Engineering (Google, O'Reilly)",
+        date: "2016",
+        url: "https://sre.google/sre-book/service-level-objectives/",
+        took: "Pick indicators that reflect what users experience, such as availability and latency, and set a target for each. The target is the objective, and the gap to 100% is the error budget. Do not pick targets from what you happen to measure today.",
+      },
+      {
+        id: "sre-workbook-alerting-slos",
+        title: "Alerting on SLOs",
+        author: "Steven Thurgood, Jess Frame, Anthony Lenton, Carmela Quinito, Anton Tolchanov, Nejc Trdin",
+        publication: "The Site Reliability Workbook (Google, O'Reilly)",
+        date: "2018",
+        url: "https://sre.google/workbook/alerting-on-slos/",
+        took: "Alert on how fast the error budget is being spent, not on a raw error count or CPU threshold. Pair a long window with a short one so the alert is precise and also resets quickly: a fast burn pages a person, a slow burn opens a ticket.",
+      },
+      {
+        id: "dora-monitoring-observability",
+        title: "Capabilities: Monitoring and observability",
+        author: "DORA",
+        publication: "dora.dev",
+        date: "Undated, read 14 December 2026",
+        url: "https://dora.dev/capabilities/monitoring-and-observability/",
+        took: "Teams that can see how a system behaves in production, and use that to decide what to fix, tie monitoring to better delivery and reliability. The page does not name SLOs or burn-rate alerts.",
+      },
       {
         id: "sre-postmortem-culture",
         title: "Postmortem Culture: Learning from Failure",
@@ -1621,6 +1651,14 @@ export const RECOMMENDATIONS: Recommendation[] = [
     sources: ["linearb-benchmarks-2026", "linearb-review-bottleneck", "kraishan-not-all-agents"],
   },
   {
+    id: "define-slos",
+    station: "observe",
+    stage: "Next",
+    maturity: "Best practice",
+    text: "Define an SLO for each service on an outcome a user can feel, such as the share of requests that succeed or finish fast enough, over a rolling window. The gap to the target is the error budget. Alert on sustained budget burn, with a fast-burn alert that pages and a slow-burn alert that opens a ticket, instead of on raw thresholds like CPU or error counts. This is about production reliability. It is separate from the DORA delivery measures in measure-factory. The DORA page backs monitoring in general. It does not name SLOs or burn-rate alerts.",
+    sources: ["sre-slo-chapter", "sre-workbook-alerting-slos", "dora-monitoring-observability"],
+  },
+  {
     id: "run-traces",
     station: "observe",
     stage: "Next",
@@ -2161,6 +2199,10 @@ export const TOOLS: Record<string, { tools: Tool[]; gap?: string }> = {
       }
     ],
     gap: "No tool reports cost per change. Join agent and CI bills to changes yourself.",
+  },
+  "define-slos": {
+    tools: [],
+    gap: "No listed product was checked for SLO definitions tied to user-facing outcomes with multi-window burn-rate alerts. Prometheus-style alert rules or your monitoring vendor's SLO feature can do it. Check the burn-rate windows yourself.",
   },
   "run-traces": {
     tools: [],
