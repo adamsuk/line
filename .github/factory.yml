@@ -4,8 +4,8 @@ agents:
   roles: [intake, builder, reviewer]
   merge: false
   review_bot: coderabbit
-  # Typecheck, lint, and the factory tests. npm test stays out of CI.
-  test_command: npm run typecheck && npm run lint && npm run test:factory
+  # Typecheck, lint, the factory tests and npm test (the same steps as the test check).
+  test_command: npm run typecheck && npm run lint && npm run test:factory && npm test
 
 # Check names from the pull-request workflows. The test job has no job name,
 # so its check is `test`. `changelog` is the check name on pull requests
